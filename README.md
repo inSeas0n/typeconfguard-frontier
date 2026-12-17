@@ -1,11 +1,23 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="typeconfguard-frontier — Verified Results Overview" src="assets/hero-light.svg" width="100%">
+  </picture>
+</p>
+
+<!-- fleet:constellation:start -->
+> **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal & Tools](https://jordanendres.com/systems#math-abstract) · `Systems & Hardware Verifiers` · Related: [`bpfcert-frontier`](https://github.com/inSeas0n/bpfcert-frontier) · [`kernelguard-frontier`](https://github.com/inSeas0n/kernelguard-frontier) · [`datalog-guard-frontier`](https://github.com/inSeas0n/datalog-guard-frontier) · [Agent Index](llms.txt) · [Full Catalog](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
+<!-- fleet:constellation:end -->
+
 # TypeConfGuard (`v1.0.0`)
 
 **Proof-Carrying MCP & Smart-Contract Type-Confusion Security, Real–Ideal Emulation & Flexibly Graded Effect Tree Certifier**
 
+[![CI](https://github.com/inSeas0n/typeconfguard-frontier/actions/workflows/ci.yml/badge.svg)](https://github.com/inSeas0n/typeconfguard-frontier/actions/workflows/ci.yml)
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0_Pure--Init-blue)](lean/lean-toolchain)
 [![Theorems](https://img.shields.io/badge/Theorems-78_Zero--Choice-brightgreen)](lean/VerifyAxioms.lean)
 [![4-Way Parity](https://img.shields.io/badge/4--Way_Parity-28%2F28_Bit--Exact-success)](artifacts/golden_vectors.json)
-[![Red-Team](https://img.shields.io/badge/Red--Team-12%2F12_Fail--Closed-critical)](artifacts/phase1_report.json)
 [![License](https://img.shields.io/badge/License-MIT_%2F_CC0--1.0-lightgrey)](LICENSE)
 
 `TypeConfGuard` unifies **Real–Ideal Type-Confusion Security** for Model Context Protocol (MCP) tool servers and smart contracts (`arXiv:2611.20298`) with **Flexibly Graded Effect Trees over Typed Partially Ordered Monoids** (`arXiv:2612.04709`) into a proof-carrying security certifier, compiled C++20/AVX-512F boundary engine, drop-in Python shim, CLI, and zero-dependency JSON-RPC 2.0 MCP firewall proxy—running strictly at **0 B GPU**.
