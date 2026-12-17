@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "TypeConfGuard: Proof-Carrying MCP & Smart-Contract Type-Confusion Security, Real-Ideal Emulation & Flexibly Graded Effect Tree Certifier"
+message: "If you use TypeConfGuard, its Lean 4.37.0 proof tower, golden vectors, or C++20/AVX-512F checker in your research or engineering, please cite this work."
+type: software
+version: "1.0.0"
+date-released: "2026-12-16"
+license:
+  - MIT
+  - CC0-1.0
+repository-code: "https://github.com/inSeas0n/typeconfguard-frontier"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - type-confusion security
+  - model context protocol
+  - real-ideal emulation
+  - information-flow control
+  - flexibly graded effect trees
+  - partially ordered monoids
+  - lean 4
+  - z3
+  - avx-512
+abstract: "TypeConfGuard v1.0.0 is a proof-carrying security certifier, C++20/AVX-512F boundary checker, MCP JSON-Schema wrapper synthesizer, and JSON-RPC firewall proxy unifying real-ideal type-confusion emulation with flexibly graded effect trees over typed partially ordered monoids, backed by a zero-Mathlib constructive Pure-Init Lean 4.37.0 proof tower and 4-way differential verification."

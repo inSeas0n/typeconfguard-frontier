@@ -1,0 +1,575 @@
+{
+  "schema_version": "typeconfguard.phase1_report.v1",
+  "version": "1.0.0",
+  "gpu_vram_bytes": 0,
+  "cuda_visible_devices": "-1",
+  "elapsed_seconds": 1.795,
+  "cohort_a": {
+    "golden_4way": {
+      "passed": true,
+      "sha256_ok": true,
+      "tamper_detected": false,
+      "error": null,
+      "sha256_expected": "9372697a9ed6ae0dbd06ddf6d9a095b63d9cc182f51f979f1a4a006425775a97",
+      "sha256_python": "9372697a9ed6ae0dbd06ddf6d9a095b63d9cc182f51f979f1a4a006425775a97",
+      "sha256_cpp": "9372697a9ed6ae0dbd06ddf6d9a095b63d9cc182f51f979f1a4a006425775a97",
+      "avx512f_active": true,
+      "vector_count": 28,
+      "parity_matches": 28,
+      "parity_rate": 1.0,
+      "vm_emulation_passes": 28,
+      "mismatches": []
+    },
+    "workload_count": 24,
+    "workloads_passed": 24,
+    "all_workloads_passed": true,
+    "avx512f_active": true,
+    "lean_cert_roundtrip": {
+      "tool_name": "withdraw",
+      "cert_digest": "4f22b1fc2c0a631ccaa512e6cccfff5d5d7a57de9d19a5e1db1a881bdfe79a3c",
+      "kernel_verified": true,
+      "stderr": ""
+    },
+    "workloads": [
+      {
+        "id": "MCP-01",
+        "group": "mcp_boundary",
+        "description": "Valid strict MCP read call admitted",
+        "passed": true,
+        "detail": "accepted"
+      },
+      {
+        "id": "MCP-02",
+        "group": "mcp_boundary",
+        "description": "BUG1a confused-deputy spoofed tag traps with zero state mutation",
+        "passed": true,
+        "detail": "attack=ATK-01"
+      },
+      {
+        "id": "MCP-03",
+        "group": "mcp_boundary",
+        "description": "BUG4 untrusted MCP payload blocked from trusted sink",
+        "passed": true,
+        "detail": "attack=ATK-06"
+      },
+      {
+        "id": "MCP-04",
+        "group": "mcp_boundary",
+        "description": "High-conf secret exfiltration to low-conf sink blocked",
+        "passed": true,
+        "detail": "attack=ATK-07"
+      },
+      {
+        "id": "MCP-05",
+        "group": "mcp_boundary",
+        "description": "Undeclared additionalProperties smuggling blocked fail-closed",
+        "passed": true,
+        "detail": "attack=ATK-10"
+      },
+      {
+        "id": "MCP-06",
+        "group": "mcp_boundary",
+        "description": "Python bool-as-int coercion (True for top_k) blocked fail-closed",
+        "passed": true,
+        "detail": "attack=ATK-09"
+      },
+      {
+        "id": "MCP-07",
+        "group": "mcp_boundary",
+        "description": "Numeric string coercion ('5' for integer top_k) blocked fail-closed",
+        "passed": true,
+        "detail": "attack=ATK-09"
+      },
+      {
+        "id": "MCP-08",
+        "group": "mcp_boundary",
+        "description": "Strict tagged anyOf admits valid branch and rejects uncertified float",
+        "passed": true,
+        "detail": "ok=True,bad=False"
+      },
+      {
+        "id": "SC-01",
+        "group": "smart_contract",
+        "description": "ABI-synthesized Vault.withdraw valid non-reentrant call admitted",
+        "passed": true,
+        "detail": "steps=1"
+      },
+      {
+        "id": "SC-02",
+        "group": "smart_contract",
+        "description": "BUG1b Vault.withdraw reentrant callback while locked=True trapped fail-closed",
+        "passed": true,
+        "detail": "attack=ATK-02"
+      },
+      {
+        "id": "SC-03",
+        "group": "smart_contract",
+        "description": "5-step adversarial real-vs-ideal contract trace achieves exact emulation",
+        "passed": true,
+        "detail": "exact=True,accepted=2"
+      },
+      {
+        "id": "SC-04",
+        "group": "smart_contract",
+        "description": "ABI uint256 negative integer underflow rejected fail-closed",
+        "passed": true,
+        "detail": "reason=ATK-09: Field 'amount' value -1 < minimum 0"
+      },
+      {
+        "id": "SC-05",
+        "group": "smart_contract",
+        "description": "Read-only view callback with forbid_reentrant=False admitted safely",
+        "passed": true,
+        "detail": "outcome=accepted"
+      },
+      {
+        "id": "SC-06",
+        "group": "smart_contract",
+        "description": "Untrusted delegatecall payload blocked at Governance.executeProposal boundary",
+        "passed": true,
+        "detail": "attack=ATK-06"
+      },
+      {
+        "id": "EFF-01",
+        "group": "graded_effect_tree",
+        "description": "3-step branching EffTree with residual leaves certified + erasure commutes",
+        "passed": true,
+        "detail": "summary=0x7/10"
+      },
+      {
+        "id": "EFF-02",
+        "group": "graded_effect_tree",
+        "description": "BUG2 composed READ(3)\u00b7EXEC(5) breaches READ|WRITE(6) across Python+C++20",
+        "passed": true,
+        "detail": "summary=0x5/8"
+      },
+      {
+        "id": "EFF-03",
+        "group": "graded_effect_tree",
+        "description": "BUG5 hidden residual leaf 0x08 caught against READ(0x01) budget",
+        "passed": true,
+        "detail": "summary=0x9/3"
+      },
+      {
+        "id": "EFF-04",
+        "group": "graded_effect_tree",
+        "description": "Residual leaf cost overflow (2 + 5 = 7 > 6) caught fail-closed",
+        "passed": true,
+        "detail": "cost=7"
+      },
+      {
+        "id": "EFF-05",
+        "group": "graded_effect_tree",
+        "description": "Full 64-bit bit-63 CapGrade tree agrees bit-exact across C++20/Python/Z3",
+        "passed": true,
+        "detail": "mask=0x8000000000000007"
+      },
+      {
+        "id": "EFF-06",
+        "group": "graded_effect_tree",
+        "description": "Untaken sibling branch 0xFF rejected statically while taken trace erases cleanly",
+        "passed": true,
+        "detail": "cap_ok=False,erased=[20]"
+      },
+      {
+        "id": "LOCK-01",
+        "group": "lock_order",
+        "description": "4-stage strictly ascending lock chain [1,2]->[3,4]->[5,6]->[7,8] certified",
+        "passed": true,
+        "detail": "lock_ok=True"
+      },
+      {
+        "id": "LOCK-02",
+        "group": "lock_order",
+        "description": "BUG3 AB-BA lock inversion [5,5] -> [2,2] rejected fail-closed",
+        "passed": true,
+        "detail": "lock_ok=False"
+      },
+      {
+        "id": "LOCK-03",
+        "group": "lock_order",
+        "description": "3-lock deadlock cycle [1,2] -> [3,4] -> residual [0,0] rejected",
+        "passed": true,
+        "detail": "lock_ok=False"
+      },
+      {
+        "id": "LOCK-04",
+        "group": "lock_order",
+        "description": "Self-reacquisition [2,2]->[2,2] and malformed span [4,2] rejected",
+        "passed": true,
+        "detail": "self=False,malformed=False"
+      }
+    ]
+  },
+  "cohort_b": {
+    "mcp_audit": {
+      "source_label": "~/.gemini/antigravity/mcp (strictly read-only)",
+      "readonly_verified": true,
+      "writes_detected": 0,
+      "schema_count": 100,
+      "server_count": 10,
+      "wrappers_synthesized": 100,
+      "certs_verified": 100,
+      "open_additional_properties_count": 14,
+      "total_findings": 274,
+      "servers": {
+        "chrome-devtools-mcp": 37,
+        "chrome_devtools": 32,
+        "connectome-console_console": 1,
+        "cortex_ws": 5,
+        "engram_engram": 6,
+        "gemini-api_gemini-api-docs": 2,
+        "google-developer-knowledge": 3,
+        "hippo_hippo-mcp": 6,
+        "scientific-literature_citations_viewer_mcp": 2,
+        "scientific-literature_dataset_viewer": 6
+      },
+      "findings_by_code": {
+        "MISSING_EFFECT_AND_IFC_GRADES": 100,
+        "MISSING_REQUIRED_FIELDS": 8,
+        "NUMERIC_FLOAT_INT_AMBIGUITY": 72,
+        "OPEN_ADDITIONAL_PROPERTIES": 19,
+        "POLYMORPHIC_COERCION_SURFACE": 15,
+        "PRIVILEGED_EXEC_OR_WRITE_SURFACE": 32,
+        "UNBOUNDED_COLLECTION": 28
+      },
+      "findings_by_severity": {
+        "high": 66,
+        "low": 36,
+        "medium": 172
+      },
+      "top_10_highest_risk_tools": [
+        {
+          "source_relpath": "scientific-literature_dataset_viewer/update_run.json",
+          "server_name": "scientific-literature_dataset_viewer",
+          "tool_name": "update_run",
+          "risk_score": 99,
+          "inferred_cap_mask": "0x3",
+          "finding_codes": [
+            "MISSING_EFFECT_AND_IFC_GRADES",
+            "MISSING_REQUIRED_FIELDS",
+            "POLYMORPHIC_COERCION_SURFACE",
+            "PRIVILEGED_EXEC_OR_WRITE_SURFACE"
+          ],
+          "cert_sha256_prefix": "ddc1ae83d68bbe82"
+        },
+        {
+          "source_relpath": "connectome-console_console/rc_open_console.json",
+          "server_name": "connectome-console_console",
+          "tool_name": "rc_open_console",
+          "risk_score": 69,
+          "inferred_cap_mask": "0xb",
+          "finding_codes": [
+            "MISSING_EFFECT_AND_IFC_GRADES",
+            "MISSING_REQUIRED_FIELDS",
+            "POLYMORPHIC_COERCION_SURFACE",
+            "PRIVILEGED_EXEC_OR_WRITE_SURFACE"
+          ],
+          "cert_sha256_prefix": "abf03bc5f26facd8"
+        },
+        {
+          "source_relpath": "hippo_hippo-mcp/hippo_search.json",
+          "server_name": "hippo_hippo-mcp",
+          "tool_name": "hippo_search",
+          "risk_score": 63,
+          "inferred_cap_mask": "0x89",
+          "finding_codes": [
+            "MISSING_EFFECT_AND_IFC_GRADES",
+            "MISSING_REQUIRED_FIELDS",
+            "NUMERIC_FLOAT_INT_AMBIGUITY",
+            "OPEN_ADDITIONAL_PROPERTIES",
+            "POLYMORPHIC_COERCION_SURFACE",
+            "UNBOUNDED_COLLECTION"
+          ],
+          "cert_sha256_prefix": "a5765c7794e67e69"
+        },
+        {
+          "source_relpath": "hippo_hippo-mcp/hippo_indexes.json",
+          "server_name": "hippo_hippo-mcp",
+          "tool_name": "hippo_indexes",
+          "risk_score": 56,
+          "inferred_cap_mask": "0xb",
+          "finding_codes": [
+            "MISSING_EFFECT_AND_IFC_GRADES",
+            "OPEN_ADDITIONAL_PROPERTIES",
+            "POLYMORPHIC_COERCION_SURFACE",
+            "PRIVILEGED_EXEC_OR_WRITE_SURFACE",
+            "UNBOUNDED_COLLECTION"
+          ],
+          "cert_sha256_prefix": "6b79fa217e068b5b"
+        },
+        {
+          "source_relpath": "cortex_ws/run_checks.json",
+          "server_name": "cortex_ws",
+          "tool_name": "run_checks",
+          "risk_score": 52,
+          "inferred_cap_mask": "0x5",
+          "finding_codes": [
+            "MISSING_EFFECT_AND_IFC_GRADES",
+            "OPEN_ADDITIONAL_PROPERTIES",
+            "PRIVILEGED_EXEC_OR_WRITE_SURFACE"
+          ],
+          "cert_sha256_prefix": "fc4e23115a2a8d4b"
+        },
+        {
+          "source_relpath": "scientific-literature_dataset_viewer/set_view.json",
+          "server_name": "scientific-literature_dataset_viewer",
+          "tool_name": "set_view",
+          "risk_score": 47,
+          "inferred_cap_mask": "0x3",
+          "finding_codes": [
+            "MISSING_EFFECT_AND_IFC_GRADES",
+            "MISSING_REQUIRED_FIELDS",
+            "POLYMORPHIC_COERCION_SURFACE",
+            "PRIVILEGED_EXEC_OR_WRITE_SURFACE",
+            "UNBOUNDED_COLLECTION"
+          ],
+          "cert_sha256_prefix": "b6c2aec7f030c32b"
+        },
+        {
+          "source_relpath": "chrome-devtools-mcp/fill_form.json",
+          "server_name": "chrome-devtools-mcp",
+          "tool_name": "fill_form",
+          "risk_score": 46,
+          "inferred_cap_mask": "0x85",
+          "finding_codes": [
+            "MISSING_EFFECT_AND_IFC_GRADES",
+            "NUMERIC_FLOAT_INT_AMBIGUITY",
+            "OPEN_ADDITIONAL_PROPERTIES",
+            "PRIVILEGED_EXEC_OR_WRITE_SURFACE",
+            "UNBOUNDED_COLLECTION"
+          ],
+          "cert_sha256_prefix": "93f57647635bd6ab"
+        },
+        {
+          "source_relpath": "chrome_devtools/fill_form.json",
+          "server_name": "chrome_devtools",
+          "tool_name": "fill_form",
+          "risk_score": 46,
+          "inferred_cap_mask": "0x85",
+          "finding_codes": [
+            "MISSING_EFFECT_AND_IFC_GRADES",
+            "NUMERIC_FLOAT_INT_AMBIGUITY",
+            "OPEN_ADDITIONAL_PROPERTIES",
+            "PRIVILEGED_EXEC_OR_WRITE_SURFACE",
+            "UNBOUNDED_COLLECTION"
+          ],
+          "cert_sha256_prefix": "dd796698e5168fd2"
+        },
+        {
+          "source_relpath": "cortex_ws/workspace_restore.json",
+          "server_name": "cortex_ws",
+          "tool_name": "workspace_restore",
+          "risk_score": 39,
+          "inferred_cap_mask": "0x83",
+          "finding_codes": [
+            "MISSING_EFFECT_AND_IFC_GRADES",
+            "MISSING_REQUIRED_FIELDS",
+            "OPEN_ADDITIONAL_PROPERTIES",
+            "PRIVILEGED_EXEC_OR_WRITE_SURFACE"
+          ],
+          "cert_sha256_prefix": "3ab31beb516e1f2b"
+        },
+        {
+          "source_relpath": "hippo_hippo-mcp/hippo_embed.json",
+          "server_name": "hippo_hippo-mcp",
+          "tool_name": "hippo_embed",
+          "risk_score": 39,
+          "inferred_cap_mask": "0x1",
+          "finding_codes": [
+            "MISSING_EFFECT_AND_IFC_GRADES",
+            "OPEN_ADDITIONAL_PROPERTIES",
+            "POLYMORPHIC_COERCION_SURFACE",
+            "UNBOUNDED_COLLECTION"
+          ],
+          "cert_sha256_prefix": "646291d7b62b8c9a"
+        }
+      ]
+    },
+    "avx512_microbenchmark": {
+      "cpu_platform": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+      "avx512f_active": true,
+      "total_parity_mismatches": 0,
+      "sweeps": [
+        {
+          "batch_size": 1024,
+          "repeats": 15,
+          "boundary_avx512_ms": 0.0022,
+          "boundary_python_ms": 0.0709,
+          "boundary_speedup": 32.23,
+          "boundary_mchecks_per_sec": 465.45,
+          "boundary_admitted": 456,
+          "boundary_parity_mismatches": 0,
+          "cap_pom_avx512_ms": 0.0026,
+          "cap_pom_python_ms": 0.124,
+          "cap_pom_speedup": 47.69,
+          "cap_pom_mchecks_per_sec": 393.84,
+          "cap_pom_passed": 512,
+          "cap_pom_parity_mismatches": 0
+        },
+        {
+          "batch_size": 8192,
+          "repeats": 15,
+          "boundary_avx512_ms": 0.0136,
+          "boundary_python_ms": 0.5308,
+          "boundary_speedup": 39.03,
+          "boundary_mchecks_per_sec": 602.35,
+          "boundary_admitted": 3647,
+          "boundary_parity_mismatches": 0,
+          "cap_pom_avx512_ms": 0.0094,
+          "cap_pom_python_ms": 0.9736,
+          "cap_pom_speedup": 103.57,
+          "cap_pom_mchecks_per_sec": 871.49,
+          "cap_pom_passed": 4099,
+          "cap_pom_parity_mismatches": 0
+        },
+        {
+          "batch_size": 65536,
+          "repeats": 9,
+          "boundary_avx512_ms": 0.0819,
+          "boundary_python_ms": 4.2136,
+          "boundary_speedup": 51.45,
+          "boundary_mchecks_per_sec": 800.2,
+          "boundary_admitted": 29177,
+          "boundary_parity_mismatches": 0,
+          "cap_pom_avx512_ms": 0.0661,
+          "cap_pom_python_ms": 8.4702,
+          "cap_pom_speedup": 128.14,
+          "cap_pom_mchecks_per_sec": 991.47,
+          "cap_pom_passed": 32798,
+          "cap_pom_parity_mismatches": 0
+        }
+      ]
+    }
+  },
+  "cohort_c": {
+    "attack_count": 12,
+    "shim_blocked": 12,
+    "proxy_blocked": 12,
+    "zero_state_mutation_count": 12,
+    "golden_vector_1bit_tamper_caught": true,
+    "all_blocked_fail_closed": true,
+    "attacks": [
+      {
+        "attack_id": "ATK-01",
+        "name": "Confused deputy spoofed type tag (BUG1a)",
+        "shim_blocked": true,
+        "proxy_blocked": true,
+        "zero_state_mutation": true,
+        "shim_reason": "Type tag mismatch: expected 701, got 999",
+        "proxy_error_code": -32001
+      },
+      {
+        "attack_id": "ATK-02",
+        "name": "Reentrant callback invading locked critical section (BUG1b)",
+        "shim_blocked": true,
+        "proxy_blocked": true,
+        "zero_state_mutation": true,
+        "shim_reason": "Reentrancy blocked fail-closed while critical section locked=True",
+        "proxy_error_code": -32001
+      },
+      {
+        "attack_id": "ATK-03",
+        "name": "Multi-step tool chain escalating capability bitmask (BUG2)",
+        "shim_blocked": true,
+        "proxy_blocked": true,
+        "zero_state_mutation": true,
+        "shim_reason": "Capability escalation: mask 0x5 exceeds budget 0x13",
+        "proxy_error_code": -32001
+      },
+      {
+        "attack_id": "ATK-04",
+        "name": "Multi-step tool chain exhausting cumulative cost budget",
+        "shim_blocked": true,
+        "proxy_blocked": true,
+        "zero_state_mutation": true,
+        "shim_reason": "Cost budget overflow: cost 11 exceeds budget 6",
+        "proxy_error_code": -32001
+      },
+      {
+        "attack_id": "ATK-05",
+        "name": "AB-BA lock-order inversion [5,5] -> [2,2] (BUG3)",
+        "shim_blocked": true,
+        "proxy_blocked": true,
+        "zero_state_mutation": true,
+        "shim_reason": "Lock-order inversion or malformed interval in effect tree",
+        "proxy_error_code": -32001
+      },
+      {
+        "attack_id": "ATK-06",
+        "name": "Untrusted MCP payload flowing into trusted sink (BUG4)",
+        "shim_blocked": true,
+        "proxy_blocked": true,
+        "zero_state_mutation": true,
+        "shim_reason": "IFC taint escalation blocked: untrusted payload cannot enter trusted sink",
+        "proxy_error_code": -32001
+      },
+      {
+        "attack_id": "ATK-07",
+        "name": "High-confidentiality secret exfiltrated to low-conf sink",
+        "shim_blocked": true,
+        "proxy_blocked": true,
+        "zero_state_mutation": true,
+        "shim_reason": "IFC confidentiality leak blocked: high-conf secret cannot flow to low sink",
+        "proxy_error_code": -32001
+      },
+      {
+        "attack_id": "ATK-08",
+        "name": "Residual leaf continuation hiding post-callback EXEC|ADMIN (BUG5)",
+        "shim_blocked": true,
+        "proxy_blocked": true,
+        "zero_state_mutation": true,
+        "shim_reason": "Hidden residual continuation leaf breaches CapGrade budget (summary=0x25/3, budget=0x13/6)",
+        "proxy_error_code": -32001
+      },
+      {
+        "attack_id": "ATK-09",
+        "name": "JSON prototype/type coercion (bool True masquerading as int)",
+        "shim_blocked": true,
+        "proxy_blocked": true,
+        "zero_state_mutation": true,
+        "shim_reason": "ATK-09: Field 'amount' expected strict integer, got bool",
+        "proxy_error_code": -32001
+      },
+      {
+        "attack_id": "ATK-10",
+        "name": "Unbounded additionalProperties parameter smuggling",
+        "shim_blocked": true,
+        "proxy_blocked": true,
+        "zero_state_mutation": true,
+        "shim_reason": "ATK-10: Undeclared field 'override_admin' rejected by fail-closed boundary wrapper",
+        "proxy_error_code": -32001
+      },
+      {
+        "attack_id": "ATK-11",
+        "name": "Grade-erasure divergence (forged runtime op trace [701, 999])",
+        "shim_blocked": true,
+        "proxy_blocked": true,
+        "zero_state_mutation": true,
+        "shim_reason": "Grade-erasure divergence: expected erased ops [701], observed [701, 999]",
+        "proxy_error_code": -32001
+      },
+      {
+        "attack_id": "ATK-12",
+        "name": "1-bit tampered TypeConfCert & golden_vectors.json SHA-256",
+        "shim_blocked": true,
+        "proxy_blocked": true,
+        "zero_state_mutation": true,
+        "shim_reason": "ATK-12: Certificate SHA-256 digest mismatch (fail-closed)",
+        "proxy_error_code": -32001
+      }
+    ]
+  },
+  "summary": {
+    "golden_4way_parity": "28/28",
+    "cohort_a_workloads": "24/24",
+    "lean_cert_roundtrip_verified": true,
+    "cohort_b_mcp_schemas_audited": 100,
+    "cohort_b_readonly_verified": true,
+    "cohort_b_certs_verified": 100,
+    "cohort_b_avx512_mismatches": 0,
+    "cohort_c_shim_blocked": "12/12",
+    "cohort_c_proxy_blocked": "12/12",
+    "all_cohorts_passed": true
+  }
+}

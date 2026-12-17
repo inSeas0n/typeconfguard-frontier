@@ -1,0 +1,37 @@
+{
+  "title": "TypeConfGuard: Proof-Carrying MCP & Smart-Contract Type-Confusion Security, Real-Ideal Emulation & Flexibly Graded Effect Tree Certifier",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "description": "TypeConfGuard v1.0.0 unifies real-ideal type-confusion security for MCP tool boundaries and smart contracts with flexibly graded effect trees over typed partially ordered monoids, verified via a zero-Mathlib constructive Pure-Init Lean 4.37.0 proof tower, Z3 symbolic oracle, compiled C++20/AVX-512F DLL, and live small-step attacker VM and ungraded erasure oracle. Code is licensed under MIT; formal proofs, certificates, and golden vectors are dedicated under CC0-1.0. Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "type-confusion security",
+    "MCP security",
+    "real-ideal emulation",
+    "information-flow control",
+    "flexibly graded effect trees",
+    "partially ordered monoid",
+    "Lean 4",
+    "Z3",
+    "AVX-512"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/typeconfguard-frontier",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}
