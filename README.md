@@ -15,6 +15,7 @@
 **Proof-Carrying MCP & Smart-Contract Type-Confusion Security, Real–Ideal Emulation & Flexibly Graded Effect Tree Certifier**
 
 [![CI](https://github.com/inSeas0n/typeconfguard-frontier/actions/workflows/ci.yml/badge.svg)](https://github.com/inSeas0n/typeconfguard-frontier/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25315660.svg)](https://doi.org/10.5281/zenodo.25315660)
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0_Pure--Init-blue)](lean/lean-toolchain)
 [![Theorems](https://img.shields.io/badge/Theorems-78_Zero--Choice-brightgreen)](lean/VerifyAxioms.lean)
 [![4-Way Parity](https://img.shields.io/badge/4--Way_Parity-28%2F28_Bit--Exact-success)](artifacts/golden_vectors.json)
