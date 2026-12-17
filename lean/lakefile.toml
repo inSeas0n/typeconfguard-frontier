@@ -1,9 +1,18 @@
 name = "TypeConfGuard"
 version = "1.0.0"
-defaultTargets = ["TypeConfGuard"]
+defaultTargets = ["TypeConfGuard", "Challenge"]
 
 [[lean_lib]]
 name = "TypeConfGuard"
+moreLeanArgs = [
+  "-DwarningAsError=true",
+  "-Dwarn.sorry=true",
+  "-Dlinter.unusedSimpArgs=true",
+  "-Dlinter.unusedVariables=true",
+]
+
+[[lean_lib]]
+name = "Challenge"
 moreLeanArgs = [
   "-DwarningAsError=true",
   "-Dwarn.sorry=true",

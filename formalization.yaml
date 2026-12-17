@@ -1,0 +1,293 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "TypeConfGuard: Proof-Carrying MCP & Smart-Contract Type-Confusion Security, Real-Ideal Emulation & Flexibly Graded Effect Tree Certifier"
+  description: >-
+    Constructive Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 Classical.choice, 0 Quot.sound)
+    formalization proving all five core theorem families (TC1-TC5, 28 audited headline theorems,
+    78 total public theorems across 5 modules): two-axis Conf x Taint IFC security lattice laws
+    and BUG4 / secret-leak refutations (TC1), runtime BoundaryCheck reflection, single-step and
+    multi-step Real-Ideal Type-Confusion Emulation, zero-mutation traps, and BUG1a/BUG1b
+    refutations (TC2), exact 64-bit CapGrade (Bits 64 x Nat) POM laws and monotonicity (TC3a),
+    strict ascending LockGrade interval POM subsumption, deadlock-free acyclicity, and BUG3
+    lock-inversion refutation (TC3b), inductive flexibly graded EffTree with residual continuation
+    leaves, every-trace bounded soundness (TC4a), single-step and multi-step grade-erasure
+    commutation (TC4b), compositional MCP and smart-contract security gate (TC5), BUG2/BUG5
+    refutations, constructive non-vacuity inhabitation witnesses, and executable certificate
+    checker soundness (evalCertificate_sound). Restated and axiom-pinned in lean/Challenge.lean
+    (28 audited theorems, 17 zero-axiom and 11 propext-only, 0 Classical.choice, 0 Quot.sound,
+    0 sorryAx, 0 native_decide), independently replayed end-to-end across 5 kernels (Lean 4.37.0,
+    leanchecker-paranoid, nanoda_bin, con-leche, con-ron) and paired with 10 failing negative
+    controls (lean/neg/).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.PL"
+    - "cs.LO"
+  msc2020:
+    - "68N18"
+    - "68Q55"
+    - "68V15"
+    - "68M25"
+
+sources:
+  - title: "TypeConfGuard: Proof-Carrying MCP & Smart-Contract Type-Confusion Security, Real-Ideal Emulation & Flexibly Graded Effect Tree Certifier"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25315660"
+    type: "article"
+    location: "Section 2 (Theorems 1-3, TC1-TC5, and Table 1 Five-Module Pure-Init Lean 4.37.0 Proof Tower)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Concept DOI: https://doi.org/10.5281/zenodo.25315659; manuscript source at paper/main.tex."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json verification convention (arXiv:2611.21749);
+      mathematically independent MCP/smart-contract type-confusion security and flexibly graded
+      effect-tree formalization using constructive Pure-Init Lean 4.37.0 with zero Mathlib,
+      zero Classical.choice, and zero Quot.sound.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.37.0 Lake build, #guard_msgs exact axiom pinning, 10/10 negative controls, live Lean certificate emission, and agy-verify 5-kernel replay"
+      cost:
+        hardware: "CPU-only Lean 4.37.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, and verification gates were directed and reviewed by
+    Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all Lean 4.37.0 theorems,
+    negative controls, emitted tool certificates, and independent external kernel replays
+    (leanchecker-paranoid, nanoda_bin, con-leche, con-ron) were independently machine-checked.
+    Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or
+    officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature
+    Portfolio.
+
+status:
+  scope: >-
+    Covers 9 positive Pure-Init Lean 4.37.0 files (5 core TC1-TC5/refinement proof modules under
+    lean/TypeConfGuard/, TypeConfGuard.lean umbrella, Challenge.lean, VerifyAxioms.lean, and
+    EmitGoldenVectors.lean; 78 audited theorems total, 0 sorry, 0 Mathlib, 0 Classical.choice,
+    0 Quot.sound) and 10 failing negative controls (lean/neg/). The minimal-import Challenge.lean
+    audits 28 curated headline theorems across all 5 modules (17 zero-axiom, 11 propext-only;
+    0 Classical.choice, 0 Quot.sound, 0 sorryAx, 0 native_decide).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "lake -d lean build && agy-verify publish-audit --repo typeconfguard-frontier --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "TypeConfGuard.flowLeBool_eq_true_iff"
+      file: "lean/TypeConfGuard/IFCLatticeCore.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.flowLe_trans"
+      file: "lean/TypeConfGuard/IFCLatticeCore.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.flowLe_join_lub"
+      file: "lean/TypeConfGuard/IFCLatticeCore.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.bug4_untrusted_cannot_flow_to_trusted"
+      file: "lean/TypeConfGuard/IFCLatticeCore.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.secret_cannot_flow_to_public"
+      file: "lean/TypeConfGuard/IFCLatticeCore.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.boundaryCheckBool_eq_true_iff"
+      file: "lean/TypeConfGuard/RealIdealEmulation.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.real_ideal_emulation"
+      file: "lean/TypeConfGuard/RealIdealEmulation.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.real_trap_preserves_state"
+      file: "lean/TypeConfGuard/RealIdealEmulation.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.real_accepted_implies_boundary_check"
+      file: "lean/TypeConfGuard/RealIdealEmulation.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.real_ideal_trace_emulation"
+      file: "lean/TypeConfGuard/RealIdealEmulation.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.bug1a_spoofed_tag_traps"
+      file: "lean/TypeConfGuard/RealIdealEmulation.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.bug1b_reentrant_locked_traps"
+      file: "lean/TypeConfGuard/RealIdealEmulation.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.CapGrade.leBool_eq_true_iff"
+      file: "lean/TypeConfGuard/TypedPOMAlgebra.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.CapGrade.mul_assoc"
+      file: "lean/TypeConfGuard/TypedPOMAlgebra.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.CapGrade.mul_mono"
+      file: "lean/TypeConfGuard/TypedPOMAlgebra.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.CapGrade.join_lub"
+      file: "lean/TypeConfGuard/TypedPOMAlgebra.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.LockGrade.seq_mono"
+      file: "lean/TypeConfGuard/TypedPOMAlgebra.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.LockGrade.lock_strict_trans_no_cycle"
+      file: "lean/TypeConfGuard/TypedPOMAlgebra.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.LockGrade.lock_composed_chain_no_cycle"
+      file: "lean/TypeConfGuard/TypedPOMAlgebra.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.LockGrade.bug3_lock_inversion_rejected"
+      file: "lean/TypeConfGuard/TypedPOMAlgebra.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.graded_tree_trace_sound"
+      file: "lean/TypeConfGuard/GradedEffectTrees.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.grade_erasure_step_commutes"
+      file: "lean/TypeConfGuard/GradedEffectTrees.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.ungraded_runtime_sound_via_erasure"
+      file: "lean/TypeConfGuard/GradedEffectTrees.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.compositional_security_gate"
+      file: "lean/TypeConfGuard/GradedEffectTrees.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.bug2_composed_chain_exceeds_budget"
+      file: "lean/TypeConfGuard/GradedEffectTrees.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.bug5_residual_leaf_escalation_caught"
+      file: "lean/TypeConfGuard/GradedEffectTrees.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.witness_compositional_gate_inhabited"
+      file: "lean/TypeConfGuard/InhabitationAndRefinement.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "TypeConfGuard.evalCertificate_sound"
+      file: "lean/TypeConfGuard/InhabitationAndRefinement.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    All 28 audited headline theorems in lean/Challenge.lean (and all 78 public theorems in
+    lean/VerifyAxioms.lean) are 100% constructive Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx,
+    0 native_decide, 0 bv_decide, 0 grind, 0 Classical.choice, 0 Quot.sound), with 17 zero-axiom
+    theorems and 11 propext-only theorems in the untouched published v1.0.0 proof modules.
+    Symbolic SMT anti-vacuity/negation checks and concrete bug witnesses (11/11 in
+    proofs/symbolic/verify_typeconfguard_z3.py), 28/28 4-way golden-vector parity
+    (artifacts/golden_vectors.json), C++20/AVX-512F batch throughput, the strictly read-only
+    100-schema live MCP audit, and 12/12 adversarial red-team firewall tests
+    (artifacts/phase1_report.json) are separately SHA-256 pinned and not claimed as Lean theorems.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Pure-Init Lean 4.37.0 Lake build (19 jobs, 0 sorry), strict
+    Challenge.lean #guard_msgs exact axiom pinning (28/28 theorems <= {propext}, 17 zero-axiom,
+    11 propext-only, 0 Classical.choice, 0 Quot.sound), isolated temp-file T2-HN1 axiom-pollution
+    rejection check (custom axiom fails lake env lean with rc=1), 10/10 failing negative controls
+    (lean/neg/), live Lean certificate emission, CPU-only pytest suite (0 B GPU), and agy-verify
+    publish-audit --paranoid --palomar-ready --check-ux passing all 5 kernels
+    (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron).
+
+alignment:
+  namespace: "TypeConfGuard"
+  statements:
+    - source: "Paper Theorem 1a / TC1 (Two-Axis Conf x Taint IFC Security Lattice & BUG4 / Secret Refutations)"
+      lean: "TypeConfGuard.{flowLeBool_eq_true_iff,flowLe_trans,flowLe_join_lub,bug4_untrusted_cannot_flow_to_trusted,secret_cannot_flow_to_public}"
+      file: "lean/TypeConfGuard/IFCLatticeCore.lean"
+      status: "Proved"
+    - source: "Paper Theorem 1b / TC2 (Single-Step & Multi-Step Real-Ideal Emulation, Zero-Mutation Traps & BUG1a/BUG1b)"
+      lean: "TypeConfGuard.{boundaryCheckBool_eq_true_iff,real_ideal_emulation,real_trap_preserves_state,real_accepted_implies_boundary_check,real_ideal_trace_emulation,bug1a_spoofed_tag_traps,bug1b_reentrant_locked_traps}"
+      file: "lean/TypeConfGuard/RealIdealEmulation.lean"
+      status: "Proved"
+    - source: "Paper Theorem 2 / TC3a-TC3b (64-Bit CapGrade POM Monotonicity & Strict Ascending LockGrade Deadlock Freedom)"
+      lean: "TypeConfGuard.{CapGrade.leBool_eq_true_iff,CapGrade.mul_assoc,CapGrade.mul_mono,CapGrade.join_lub,LockGrade.seq_mono,LockGrade.lock_strict_trans_no_cycle,LockGrade.lock_composed_chain_no_cycle,LockGrade.bug3_lock_inversion_rejected}"
+      file: "lean/TypeConfGuard/TypedPOMAlgebra.lean"
+      status: "Proved"
+    - source: "Paper Theorem 3a / TC4a-TC4b & TC5 (Flexibly Graded Effect Trees, Grade Erasure, Compositional Gate & BUG2/BUG5)"
+      lean: "TypeConfGuard.{graded_tree_trace_sound,grade_erasure_step_commutes,ungraded_runtime_sound_via_erasure,compositional_security_gate,bug2_composed_chain_exceeds_budget,bug5_residual_leaf_escalation_caught}"
+      file: "lean/TypeConfGuard/GradedEffectTrees.lean"
+      status: "Proved"
+    - source: "Paper Theorem 3b (Constructive Non-Vacuity Inhabitation & Executable 4-Way Certificate Refinement Oracle)"
+      lean: "TypeConfGuard.{witness_compositional_gate_inhabited,evalCertificate_sound}"
+      file: "lean/TypeConfGuard/InhabitationAndRefinement.lean"
+      status: "Proved"

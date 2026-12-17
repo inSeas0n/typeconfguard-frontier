@@ -1,0 +1,66 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "TypeConfGuard",
+  "theorem_names": [
+    "TypeConfGuard.flowLeBool_eq_true_iff",
+    "TypeConfGuard.flowLe_trans",
+    "TypeConfGuard.flowLe_join_lub",
+    "TypeConfGuard.bug4_untrusted_cannot_flow_to_trusted",
+    "TypeConfGuard.secret_cannot_flow_to_public",
+    "TypeConfGuard.boundaryCheckBool_eq_true_iff",
+    "TypeConfGuard.real_ideal_emulation",
+    "TypeConfGuard.real_trap_preserves_state",
+    "TypeConfGuard.real_accepted_implies_boundary_check",
+    "TypeConfGuard.real_ideal_trace_emulation",
+    "TypeConfGuard.bug1a_spoofed_tag_traps",
+    "TypeConfGuard.bug1b_reentrant_locked_traps",
+    "TypeConfGuard.CapGrade.leBool_eq_true_iff",
+    "TypeConfGuard.CapGrade.mul_assoc",
+    "TypeConfGuard.CapGrade.mul_mono",
+    "TypeConfGuard.CapGrade.join_lub",
+    "TypeConfGuard.LockGrade.seq_mono",
+    "TypeConfGuard.LockGrade.lock_strict_trans_no_cycle",
+    "TypeConfGuard.LockGrade.lock_composed_chain_no_cycle",
+    "TypeConfGuard.LockGrade.bug3_lock_inversion_rejected",
+    "TypeConfGuard.graded_tree_trace_sound",
+    "TypeConfGuard.grade_erasure_step_commutes",
+    "TypeConfGuard.ungraded_runtime_sound_via_erasure",
+    "TypeConfGuard.compositional_security_gate",
+    "TypeConfGuard.bug2_composed_chain_exceeds_budget",
+    "TypeConfGuard.bug5_residual_leaf_escalation_caught",
+    "TypeConfGuard.witness_compositional_gate_inhabited",
+    "TypeConfGuard.evalCertificate_sound"
+  ],
+  "permitted_axioms": [
+    "propext"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "d66b08f8075ffcb9966ff0d3e5de7083abeefa7efac4d3e50224c16e497c4846",
+  "file_sha256": {
+    "lean/Challenge.lean": "d0cc361363debce3ecae15c324309228f6732fd26aa60511ee0e479decf782ef",
+    "lean/TypeConfGuard.lean": "cbe204f98582983afee2eb4440503f059448fd9633f3555c98d8e5efbf386ac9",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "lean/lakefile.toml": "440c1f4903c2ae53aa02f7a2a129a5eff3ef334dd833ee9a25e836ccf4c6d4a7",
+    "lean/lake-manifest.json": "ec3acd95e13200194be26225d64dca1a8e7c7930875012b255b77108242c73e9"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 28,
+    "note": "100% constructive Pure-Init Lean 4.37.0 (0 Mathlib, 0 sorryAx, 0 native_decide, 0 Classical.choice, 0 Quot.sound; 17 zero-axiom, 11 propext-only); full NDJSON export of all 28 Challenge.lean theorems replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo typeconfguard-frontier --paranoid --palomar-ready --pretty"
+  }
+}
