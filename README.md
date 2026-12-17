@@ -10,6 +10,8 @@
 > **[@inSeas0n Research Constellation](https://github.com/inSeas0n)** · [Pillar III · Formal & Tools](https://jordanendres.com/systems#math-abstract) · `Systems & Hardware Verifiers` · Related: [`bpfcert-frontier`](https://github.com/inSeas0n/bpfcert-frontier) · [`kernelguard-frontier`](https://github.com/inSeas0n/kernelguard-frontier) · [`datalog-guard-frontier`](https://github.com/inSeas0n/datalog-guard-frontier) · [Agent Index](llms.txt) · [Full Catalog](https://github.com/inSeas0n/inSeas0n/blob/main/docs/CATALOG.md)
 <!-- fleet:constellation:end -->
 
+> **Preprint (8 pp, CC-BY-4.0):** [Monograph & BibTeX](https://jordanendres.com/papers/typeconfguard-frontier) · [Preprint PDF](https://jordanendres.com/papers/typeconfguard-frontier.pdf) · TeX in [`paper/`](paper/main.tex)
+
 # TypeConfGuard (`v1.0.0`)
 
 **Proof-Carrying MCP & Smart-Contract Type-Confusion Security, Real–Ideal Emulation & Flexibly Graded Effect Tree Certifier**

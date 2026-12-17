@@ -15,3 +15,7 @@
 *.dll binary
 *.so binary
 *.exe binary
+*.pdf binary
+*.tex text eol=lf
+*.sty text eol=lf
+*.svg text eol=lf

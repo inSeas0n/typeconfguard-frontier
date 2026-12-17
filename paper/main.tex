@@ -1,0 +1,390 @@
+% SPDX-License-Identifier: CC-BY-4.0
+\documentclass[9pt,letterpaper]{article}
+\usepackage[nature]{jdendres-report}
+\usepackage{tikz}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+
+\jdCategory{TYPE-CONFUSION SECURITY, GRADED EFFECT TREES \& LEAN 4 CERTIFICATION}
+\jdVersion{v1.0.0}
+\jdDate{December 16, 2026}
+\jdVerify{78 Pure-Init Lean~4.37.0 Thms $\cdot$ 0 Choice/Quot $\cdot$ 10 Neg.\ Controls}
+\jdLicense{MIT / CC0-1.0 / CC-BY-4.0}
+\jdMetric{991.47~Mchecks/s (128.14$\times$) $\cdot$ 100/100 MCP Audit $\cdot$ 12/12 RT}
+\jdRunningTitle{TypeConfGuard: Real--Ideal Type-Confusion \& Graded Effect Certifier}
+\jdRepo{https://github.com/inSeas0n/typeconfguard-frontier}{github.com/inSeas0n/typeconfguard-frontier}
+\jdDoi{https://doi.org/10.5281/zenodo.25315660}{10.5281/zenodo.25315660}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdTitle{TypeConfGuard: Proof-Carrying MCP \& Smart-Contract Type-Confusion Security, Real--Ideal Emulation, and Flexibly Graded Effect Tree Certifier}
+\jdSummary{Decentralized agent ecosystems built on Model Context Protocol (MCP) tool servers and smart-contract application binary interfaces (ABIs) expose three interlocking boundary vulnerabilities: unrestricted callers bypass static type assumptions to trigger confused-deputy tag spoofing, untrusted-to-trusted information-flow violations, and locked-section reentrancy; multi-step tool call chains silently escalate capabilities, exceed cost budgets, or invert lock acquisition orders into AB--BA deadlocks; and post-callback residual continuations smuggle privileged effects past shallow per-step checks. Here we present \textbf{TypeConfGuard} (\texttt{v1.0.0}), a strictly CPU-only (\texttt{0~B} GPU) proof-carrying security certifier unifying \textbf{Real--Ideal Type-Confusion Security} with \textbf{Flexibly Graded Effect Trees over Typed Partially Ordered Monoids (POMs)}. A five-module constructive Pure-\texttt{Init} Lean~4.37.0 proof tower (\texttt{78/78} audited theorems, \texttt{0}~Mathlib, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{Lean.ofReduceBool}, \texttt{0}~\texttt{Classical.choice}, \texttt{0}~\texttt{Quot.sound}, \texttt{10/10} failing kernel negative controls) paired with \texttt{11/11} Z3 SMT checks (\texttt{5/5} formal laws \texttt{TC1}--\texttt{TC5} with paired SAT anti-vacuity and UNSAT negation plus \texttt{6/6} concrete bug witnesses \texttt{BUG1a}--\texttt{BUG5}) mechanizes single-step and multi-step real--ideal emulation, 64-bit \texttt{CapGrade} POM monotonicity, strict ascending \texttt{LockGrade} deadlock-freedom, every-trace residual-leaf soundness, and grade-erasure commutation. Backed by a zero-dependency C++20/\texttt{AVX-512F} native engine, TypeConfGuard achieves \texttt{28/28} bit-exact 4-way semantic parity (SHA-256 \texttt{9372697a...25775a97}), live Lean certificate roundtrip verification, \texttt{24/24} structured workloads, a strictly read-only live audit of \texttt{100} local MCP schemas across \texttt{10} servers (\texttt{274} static findings $\to$ \texttt{100/100} certified fail-closed wrappers, \texttt{0} writes), \texttt{991.47~Mchecks/s} (\texttt{128.14$\times$}) \texttt{CapGrade} POM and \texttt{800.20~Mchecks/s} (\texttt{51.45$\times$}) \texttt{BoundaryCheck} throughput (\texttt{0} mismatches), and \texttt{12/12} red-team exploits blocked with zero state mutation across both Python shim and JSON-RPC~2.0 \texttt{MCPFirewallProxy} (\texttt{-32001}).}
+
+\begin{document}
+\jdMakeTitle
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\naturefullwidth]{assets/fig1_typeconfguard_hybrid.pdf}
+  \jdcaptiontwo{Real--ideal MCP/smart-contract type-confusion firewall, flexibly graded effect trees, live 100-schema MCP audit, and \texttt{AVX-512F} throughput.}{\textbf{a}, Studio plate depicting an iridescent crystalline boundary shield deflecting ill-typed payload shards while protecting a branching emerald graded effect tree, flowing left-to-right into TypeConfGuard's three verified stages: the \textbf{Real--Ideal Guard} (\texttt{24/24} workloads, \texttt{28/28} 4-way parity, \texttt{BUG1a}--\texttt{BUG5} refuted, JSON-RPC \texttt{-32001} proxy), the \textbf{Typed POM + EffTree} engine (\texttt{991.5~Mchecks/s} \texttt{CapGrade}, \texttt{800.2~Mchecks/s} \texttt{BoundaryCheck}, \texttt{100/100} certified MCP wrappers), and the \textbf{Pure-\texttt{Init} Lean~4.37.0} tower (\texttt{78} theorems with \texttt{0}~\texttt{Classical.choice}/\texttt{Quot.sound}, \texttt{10/10} failing negative controls, \texttt{11/11} Z3 checks, live Lean cert roundtrip, and \texttt{12/12} red-team blocked). \textbf{b}, Strictly read-only audit of \texttt{100} live local MCP JSON schemas across \texttt{10} servers (\texttt{0} writes), surfacing \texttt{274} static findings across \texttt{7} categories (\texttt{100} missing IFC/effect grades, \texttt{72} float/int ambiguities, \texttt{32} privileged exec/write surfaces, \texttt{28} unbounded collections, \texttt{19} open \texttt{additionalProperties}, \texttt{15} polymorphic unions, and \texttt{8} missing required fields) compiled into \texttt{100/100} certified wrappers. \textbf{c}, 8-lane C++20/\texttt{AVX-512F} batch throughput (\texttt{Mchecks/s}, \texttt{0} parity diffs) across $N \in \{1{,}024,\; 8{,}192,\; 65{,}536\}$: \texttt{BoundaryCheck} scales from \texttt{465} to \texttt{800~Mchecks/s} (\textbf{51.45$\times$}) and 64-bit \texttt{CapGrade} POM scales from \texttt{394} to \texttt{991~Mchecks/s} (\textbf{128.14$\times$}).}
+  \label{fig:tcg_hero}
+\end{figure*}
+
+% ============================================================================
+\section{Introduction: Type Confusion, Reentrancy, and Effect Escalation}
+\label{sec:intro}
+% ============================================================================
+
+Autonomous tool-calling agents communicating over the Model Context Protocol (MCP) and decentralized smart contracts invoked across binary ABIs both operate across adversarial trust boundaries where static caller typing fails. Even when a host tool or contract is internally well-typed, an unrestricted external caller can submit spoofed JSON payloads, coerce booleans or strings into integers, smuggle undeclared keys, or invoke reentrant callbacks while host invariants are temporarily broken. Recent foundational work has addressed two complementary halves of this problem in isolation: Ren et al.\ \cite{ren2026typeconf} formalized \emph{type-confusion security} as a real--ideal emulation over an information-flow-typed calculus, showing that lightweight run-time boundary checks reduce arbitrary ill-typed attackers to ideal well-typed callers, while Casey et al.\ \cite{casey2026effecttrees} introduced \emph{flexibly graded effect trees} over typed partially ordered monoids (POMs), proving grade soundness and grade-erasure commutation with residual continuation grades at tree leaves.
+
+Deploying proof-carrying runtime enforcement across real MCP servers and smart-contract boundaries requires closing three coupled gaps simultaneously:
+\begin{enumerate}
+  \item \textbf{Boundary type confusion, taint injection, and reentrancy (\texttt{BUG1a}, \texttt{BUG1b}, \texttt{BUG4}):} Without a fail-closed runtime guard checking exact type-tag equality, two-axis information-flow control (IFC) confidentiality and taint order (\texttt{Conf} $\times$ \texttt{Taint}), and non-reentrancy inside locked critical sections, an adversary can mount confused-deputy calls (\texttt{BUG1a}) \cite{hardy1988confused}, reenter locked vaults (\texttt{BUG1b}) \cite{atzei2017smartcontracts}, or route untrusted MCP arguments into trusted execution sinks (\texttt{BUG4}) \cite{myers1999jflow}.
+  \item \textbf{Multi-step capability escalation and AB--BA lock-order deadlocks (\texttt{BUG2}, \texttt{BUG3}):} Checking individual tool calls in isolation misses compositional attacks where a benign sequence \texttt{READ}(0x01, cost 3) followed by \texttt{EXEC}(0x04, cost 5) breaches a \texttt{READ|WRITE}(0x03, cost 6) session policy (\texttt{BUG2}), or where sequential lock acquisitions \texttt{[5,5]} $\to$ \texttt{[2,2]} violate strict ascending lock order and create deadlock cycles (\texttt{BUG3}).
+  \item \textbf{Hidden residual continuations and translation drift (\texttt{BUG5}):} Shallow call-tree checks that inspect only internal executed operations while dropping residual continuation leaves silently admit post-callback \texttt{EXEC|ADMIN} escalations (\texttt{BUG5}), while unverified re-implementations between formal proof scripts and native C++ enforcement kernels invite specification-to-binary translation drift \cite{hansen2026translation}.
+\end{enumerate}
+
+\textbf{TypeConfGuard} (\texttt{v1.0.0}) unifies both formalisms inside a strictly CPU-only (\texttt{0~B} GPU) zero-TCB certifier, compiled C++20/\texttt{AVX-512F} engine, MCP schema wrapper synthesizer, and JSON-RPC~2.0 firewall proxy (Fig.~\ref{fig:tcg_hero} and Fig.~\ref{fig:tcg_arch}):
+\begin{itemize}
+  \item \textbf{Constructive Pure-\texttt{Init} Lean~4.37.0 Proof Tower \& Z3 Suite:} \texttt{78/78} audited theorems across 5 modules with \texttt{0}~Mathlib, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{Lean.ofReduceBool}, \texttt{0}~\texttt{Classical.choice}, and \texttt{0}~\texttt{Quot.sound}, plus \texttt{10/10} failing kernel negative controls (\texttt{rc=1}) and \texttt{11/11} Z3 SMT checks (\texttt{5/5} laws \texttt{TC1}--\texttt{TC5} + \texttt{6/6} bug witnesses \texttt{BUG1a}--\texttt{BUG5}).
+  \item \textbf{Zero-Dependency C++20/\texttt{AVX-512F} Core \& 4-Way Semantic Parity:} A \texttt{585}-LOC native DLL delivers \texttt{991.47~Mchecks/s} (\textbf{128.14$\times$}) on 64-bit \texttt{CapGrade} POM sweeps and \texttt{800.20~Mchecks/s} (\textbf{51.45$\times$}) on \texttt{BoundaryCheck} sweeps at $N = 65{,}536$ (\texttt{0} mismatches), backed by \texttt{28/28} bit-exact 4-way golden vectors (SHA-256 \texttt{9372697a...25775a97}) and live Lean~4.37.0 kernel verification of emitted tool certificates.
+  \item \textbf{Live Read-Only 100-Schema MCP Audit \& 12/12 Red-Team Defense:} Audits \texttt{100/100} live local MCP schemas across \texttt{10} servers read-only (\texttt{0} writes), exposing \texttt{274} static findings and synthesizing \texttt{100/100} certified wrappers; passes \texttt{24/24} structured workloads and blocks \texttt{12/12} red-team exploits (\texttt{ATK-01}--\texttt{ATK-12}) with zero state mutation across both \texttt{guard\_call()} and \texttt{MCPFirewallProxy} (\texttt{-32001}).
+\end{itemize}
+
+\begin{figure*}[!tb]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=stealth, line width=0.8pt]
+  \node[draw=GRBorder, fill=GRMist, rounded corners=3pt, text width=2.85cm, align=center, inner sep=5.5pt] (inp) at (0, 0)
+    {\sffamily\footnotesize\bfseries MCP Schemas \& Calls\\[-1pt]\scriptsize JSON-RPC 2.0 + ABI\\[-1pt]\scriptsize Untrusted Calls + Locks};
+
+  \node[draw=GRBlue, fill=GRBlueSoft, rounded corners=3pt, text width=3.45cm, align=center, inner sep=5.5pt] (guard) at (4.10, 0)
+    {\sffamily\footnotesize\bfseries Real--Ideal Guard (\texttt{TC1}--\texttt{2})\\[-1pt]\scriptsize Tag Eq.\ + \texttt{Conf} $\times$ \texttt{Taint}\\[-1pt]\scriptsize Non-Reentrancy + Strict JSON\\[-1pt]\scriptsize Zero-Mutation \texttt{TypeTrap}};
+
+  \node[draw=GRGreen, fill=white, rounded corners=3pt, text width=4.05cm, align=center, inner sep=6pt] (pom) at (8.85, 0)
+    {\sffamily\footnotesize\bfseries Typed POM + EffTree + AVX-512F\\[-1pt]\scriptsize 64-bit \texttt{CapGrade} (\texttt{991.5~Mchk/s})\\[-1pt]\scriptsize Strict \texttt{LockGrade} + Residuals\\[-1pt]\scriptsize Grade Erasure (\texttt{TC3}--\texttt{TC5})};
+
+  \node[draw=AGVioletInk, fill=AGVioletSoft, rounded corners=3pt, text width=3.20cm, align=center, inner sep=5pt] (cert) at (13.50, 0.85)
+    {\sffamily\footnotesize\bfseries\color{AGVioletInk} Lean 4.37.0 Certs\\[-1pt]\scriptsize\color{GRBody} Live Emitter (\texttt{withdraw})\\[-1pt]\scriptsize\color{GRBody} FIPS 180-4 SHA-256 Seals};
+
+  \node[draw=GRGreen, fill=GRMist, rounded corners=3pt, text width=3.20cm, align=center, inner sep=5pt] (par) at (13.50, -0.85)
+    {\sffamily\footnotesize\bfseries\color{GRGreen} 4-Way Parity \& Audit\\[-1pt]\scriptsize\color{GRBody} 28/28 Vectors $\cdot$ 24/24 Bench\\[-1pt]\scriptsize\color{GRBody} 100/100 Live MCP Wrappers};
+
+  \node[draw=GRBlue, fill=GRMist, rounded corners=3pt, text width=4.85cm, align=center, inner sep=5pt] (lean) at (5.05, -2.30)
+    {\sffamily\footnotesize\bfseries Pure-\texttt{Init} Lean 4.37.0 Proof Tower\\[-1pt]\scriptsize 78 Thms (0 Choice/Quot) $\cdot$ 10/10 Neg.\ \texttt{rc=1}\\[-1pt]\scriptsize 11/11 Z3 SMT (5 Laws + 6 Bugs) $\cdot$ 0 Mathlib};
+
+  \node[draw=AGGoldInk, fill=AGGoldSoft, rounded corners=3pt, text width=4.15cm, align=center, inner sep=5pt] (rt) at (10.95, -2.30)
+    {\sffamily\footnotesize\bfseries\color{AGGoldInk} Fail-Closed Proxy \& Red-Team\\[-1pt]\scriptsize\color{GRBody} 12/12 Blocked (\texttt{ATK-01}--\texttt{ATK-12})\\[-1pt]\scriptsize\color{GRBody} 0 State Mutations $\cdot$ JSON-RPC \texttt{-32001}};
+
+  \draw[->, color=GRInk] (inp.east) -- (guard.west);
+  \draw[->, color=GRInk] (guard.east) -- (pom.west);
+  \draw[->, color=AGVioletInk] (pom.east) -- (11.33, 0) -- (11.33, 0.85) -- (cert.west);
+  \draw[->, color=GRGreen] (pom.east) -- (11.33, 0) -- (11.33, -0.85) -- (par.west);
+  \draw[->, dashed, color=GRBlue] (lean.north) -- (5.05, -1.35) -- (7.85, -1.35) -- (7.85, -0.95);
+  \draw[->, dashed, color=GRBlue] (lean.north west) -- (4.10, -1.02);
+  \draw[<->, dashed, color=AGGoldInk] (rt.north) -- (10.95, -1.35) -- (9.70, -1.35) -- (9.70, -0.95);
+\end{tikzpicture}}
+\caption{End-to-end architecture of \textbf{TypeConfGuard} (\texttt{v1.0.0}, strictly \texttt{0~B} GPU). MCP JSON-RPC~2.0 tool schemas, smart-contract ABIs, and untrusted runtime payloads pass through the real--ideal boundary guard (\texttt{TC1}--\texttt{TC2}), 8-lane \texttt{AVX-512F} typed POM and flexibly graded effect-tree certifier (\texttt{TC3}--\texttt{TC5}), live Lean~4.37.0 certificate emitter, and fail-closed \texttt{MCPFirewallProxy} (\texttt{-32001}), backed by a 78-theorem zero-choice/zero-quotient Pure-\texttt{Init} Lean~4.37.0 proof tower and 4-way semantic-fidelity parity.}
+\label{fig:tcg_arch}
+\end{figure*}
+
+% ============================================================================
+\section{Formal Theory: Constructive Pure-Init Lean 4.37.0 Proof Tower}
+\label{sec:theory}
+% ============================================================================
+
+TypeConfGuard's five Pure-\texttt{Init} Lean~4.37.0 modules compile strictly with \texttt{-D warningAsError=true}, \texttt{-D warn.sorry=true}, \texttt{-D linter.\allowbreak unusedSimpArgs=true}, and \texttt{-D linter.\allowbreak unusedVariables=true} with zero Mathlib dependencies. Every single one of the \texttt{78} public theorems audited in \texttt{lean/\allowbreak VerifyAxioms.lean} (Table~\ref{tab:tcg_lean}) depends on \textbf{zero} \texttt{sorryAx}, \textbf{zero} \texttt{Lean.\allowbreak ofReduceBool}/\allowbreak\texttt{native\_\allowbreak decide}/\allowbreak\texttt{bv\_\allowbreak decide}, \textbf{zero} \texttt{Classical.choice}, and \textbf{zero} \texttt{Quot.sound}. Ten failing kernel negative controls (\texttt{lean/neg/\allowbreak neg\_01..\allowbreak neg\_10.lean}) confirm fail-closed kernel elaboration rejection (\texttt{10/10}, \texttt{rc=1}), complemented by \texttt{11/11} Z3 SMT checks (\texttt{5/5} formal laws \texttt{TC1}--\texttt{TC5} with paired SAT anti-vacuity + UNSAT negation, plus \texttt{6/6} concrete bug witnesses \texttt{BUG1a}--\texttt{BUG5}).
+
+\subsection{TC1--TC2: Two-Axis IFC Lattice \& Real--Ideal Type-Confusion Emulation}
+
+Modules~1--2 (\texttt{IFCLatticeCore.lean}, \texttt{25} theorems; \texttt{RealIdealEmulation.lean}, \texttt{10} theorems) define the constructive security lattice $\mathrm{SecLabel} = \mathrm{Conf} \times \mathrm{Taint}$ with $\mathrm{low} \sqsubseteq \mathrm{high}$ and $\mathrm{trusted} \sqsubseteq \mathrm{untrusted}$, ordered pointwise by $\mathrm{flowLe}$, together with boundary policies $\mathrm{BoundarySpec} = (\mathrm{expectedTag}, \mathrm{sinkLabel}, \mathrm{forbidReentrant})$ and fail-closed runtime guard $\mathrm{BoundaryCheck}(\mathrm{spec}, \mathrm{locked}, p)$:
+\begin{align*}
+  &p.\mathrm{actualTag} = \mathrm{spec}.\mathrm{expectedTag} \\
+  &\quad\wedge\; \mathrm{flowLe}(p.\mathrm{payloadLabel}, \mathrm{spec}.\mathrm{sinkLabel}) \\
+  &\quad\wedge\; \neg(\mathrm{spec}.\mathrm{forbidReentrant} \wedge \mathrm{locked} \wedge p.\mathrm{isReentrant}).
+\end{align*}
+
+\begin{theorem}[{IFC Lattice, Real--Ideal Type-Confusion Emulation \& Zero-Mutation Traps (\texttt{TC1}--\texttt{TC2}); Modules~1--2}]
+Let $\mathrm{hostFn} : \mathrm{HostState} \to \mathrm{RuntimePayload} \to \mathrm{HostState} \times \mathbb{N}$ be any host or contract transition, and let $\mathrm{emulateRealAttacker}$ map an unrestricted payload $p$ to $\mathrm{IdealAction.submit}\,\langle p, h \rangle$ when $\mathrm{boundaryCheckBool}$ holds and $\mathrm{IdealAction.abortTrap}$ otherwise.
+\begin{enumerate}
+  \item \emph{Constructive IFC Lattice \& Refutations (\texttt{flowLe\_\allowbreak refl}, \texttt{flowLe\_\allowbreak antisymm}, \texttt{flowLe\_\allowbreak trans}, \texttt{flowLe\_\allowbreak join\_\allowbreak lub}, \texttt{bug4\_\allowbreak untrusted\_\allowbreak cannot\_\allowbreak flow\_\allowbreak to\_\allowbreak trusted}, \texttt{secret\_\allowbreak cannot\_\allowbreak flow\_\allowbreak to\_\allowbreak public}):} $(\mathrm{SecLabel}, \mathrm{flowLe}, \mathrm{join})$ forms a bounded lattice with decidable reflection \texttt{flowLeBool\_\allowbreak eq\_\allowbreak true\_\allowbreak iff}, constructively ruling out both untrusted-to-trusted taint injection (\texttt{BUG4}) and high-to-low confidentiality leaks.
+  \item \emph{Single-Step \& Multi-Step Real--Ideal Emulation (\texttt{real\_\allowbreak ideal\_\allowbreak emulation}, \texttt{real\_\allowbreak ideal\_\allowbreak trace\_\allowbreak emulation}, \texttt{real\_\allowbreak trap\_\allowbreak preserves\_\allowbreak state}, \texttt{real\_\allowbreak accepted\_\allowbreak implies\_\allowbreak boundary\_\allowbreak check}):} For every host state $\mathrm{st}$ and unrestricted attacker call sequence $\mathrm{ps}$,
+  \begin{align*}
+    &\mathrm{realRunTrace}(\mathrm{spec}, \mathrm{hostFn}, \mathrm{st}, \mathrm{ps}) \\
+    &\quad=\; \mathrm{idealRunTrace}(\mathrm{spec}, \mathrm{hostFn}, \mathrm{st}, \mathrm{ps}),
+  \end{align*}
+  every rejected call traps with strictly zero host state mutation ($\mathrm{typeTrap}\;\mathrm{st}$), and every accepted call proves $\mathrm{BoundaryCheck}(\mathrm{spec}, \mathrm{st}.\mathrm{locked}, p)$.
+  \item \emph{Confused-Deputy \& Reentrancy Refutations (\texttt{bug1a\_\allowbreak spoofed\_\allowbreak tag\_\allowbreak traps}, \texttt{bug1b\_\allowbreak reentrant\_\allowbreak locked\_\allowbreak traps}, \texttt{bug4\_\allowbreak boundary\_\allowbreak rejects\_\allowbreak untrusted}):} Spoofed tags ($p.\mathrm{actualTag} \neq \mathrm{spec}.\mathrm{expectedTag}$), locked reentrant callbacks, and untrusted payloads at trusted sinks unconditionally trap fail-closed.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch (\texttt{TC2})]
+Boolean reflection \texttt{boundaryCheckBool\_\allowbreak eq\_\allowbreak true\_\allowbreak iff} decomposes the executable conjunction into tag equality (\texttt{natEqBool}), IFC order (\texttt{flowLeBool}), and the negated reentrancy triple. Dependent helper \texttt{emulateRealAttackerAux} branches on $b = \mathrm{boundaryCheckBool}\;\mathrm{spec}\;\mathrm{st}.\mathrm{locked}\;p$: when $b = \mathrm{true}$, the equality proof lifts $p$ into a well-typed \texttt{IdealInput} whose \texttt{idealStep} matches \texttt{realGuardedStep} definitionally; when $b = \mathrm{false}$, both sides yield $\mathrm{typeTrap}\;\mathrm{st}$ unchanged. Structural induction over the call trace $\mathrm{ps}$ generalizing $\mathrm{st}$ lifts single-step emulation to arbitrary multi-step attacker traces.
+\end{proof}
+
+\subsection{TC3a--TC3b: 64-Bit CapGrade POM \& Strict Ascending LockGrade Algebra}
+
+Module~3 (\texttt{TypedPOMAlgebra.lean}, \texttt{24} theorems) avoids quotient-dependent \texttt{BitVec} axioms by representing exact 64-bit capability masks constructively as an inductive 64-bit vector $\mathrm{Mask64} := \mathrm{Bits}\;64$ (bit-for-bit isomorphic to \texttt{uint64\_t}), paired with cumulative $\mathbb{N}$ cost in $\mathrm{CapGrade} = \mathrm{Mask64} \times \mathbb{N}$:
+\begin{align*}
+  (m_1, c_1) \cdot (m_2, c_2) &= (m_1 \lor m_2,\; c_1 + c_2), \\
+  (m_1, c_1) \le (m_2, c_2) &\iff (m_1 \land \neg m_2 = 0) \;\wedge\; (c_1 \le c_2).
+\end{align*}
+Alongside \texttt{CapGrade}, Module~3 formalizes the typed partial monoid \texttt{LockGrade} whose elements are $\mathrm{empty}$ or well-formed lock intervals $\mathrm{span}(\mathrm{lo}, \mathrm{hi})$ with $\mathrm{lo} \le \mathrm{hi}$, where sequential composition $\mathrm{seq?}$ on two non-empty spans is defined if and only if $\mathrm{hi}_1 < \mathrm{lo}_2$, yielding $\mathrm{span}(\mathrm{lo}_1, \mathrm{hi}_2)$.
+
+\begin{theorem}[{Typed POM Monotonicity \& Lock-Order Deadlock Freedom (\texttt{TC3a}--\texttt{TC3b}); Module~3}]
+\leavevmode
+\begin{enumerate}
+  \item \emph{64-Bit \texttt{CapGrade} POM (\texttt{CapGrade.mul\_\allowbreak assoc}, \texttt{CapGrade.mul\_\allowbreak mono}, \texttt{CapGrade.join\_\allowbreak lub}):} $(\mathrm{CapGrade}, \le, \mathrm{one}, \mathrm{mul}, \mathrm{join})$ is a partially ordered monoid with least upper bound $\mathrm{join}((m_1,c_1),(m_2,c_2)) = (m_1 \lor m_2, \max(c_1,c_2))$ and exact executable reflection \texttt{CapGrade.leBool\_\allowbreak eq\_\allowbreak true\_\allowbreak iff}.
+  \item \emph{\texttt{LockGrade} Subsumption \& Deadlock Freedom (\texttt{LockGrade.seq\_\allowbreak wf}, \texttt{LockGrade.seq\_\allowbreak mono}, \texttt{lock\_\allowbreak strict\_\allowbreak trans\_\allowbreak no\_\allowbreak cycle}, \texttt{lock\_\allowbreak composed\_\allowbreak chain\_\allowbreak no\_\allowbreak cycle}):} Whenever $a \le a'$, $b \le b'$, and $\mathrm{seq?}(a', b') = \mathrm{some}\;c'$, there exists $c$ with $\mathrm{seq?}(a, b) = \mathrm{some}\;c$ and $c \le c'$. Strict transitivity forbids all 2-cycles, 3-cycles, self-reacquisitions, and AB--BA inversions (\texttt{bug3\_\allowbreak lock\_\allowbreak inversion\_\allowbreak rejected}: $\mathrm{seq?}([5,5],[2,2]) = \mathrm{none}$; \texttt{lock\_\allowbreak cycle\_\allowbreak 3\_\allowbreak rejected}).
+\end{enumerate}
+\end{theorem}
+
+\subsection{TC4--TC5: Flexibly Graded Effect Trees, Grade Erasure \& Compositional Gate}
+
+Modules~4--5 (\texttt{GradedEffectTrees.lean}, \texttt{12} theorems; \texttt{InhabitationAndRefinement.lean}, \texttt{7} theorems) define inductive flexibly graded effect trees \texttt{EffTree} \cite{casey2026effecttrees}, whose internal nodes carry $(\mathrm{opId}, \mathrm{opGrade}, \mathrm{opLock}, \mathrm{children})$ and whose leaves explicitly carry residual continuation grades $(\mathrm{residual}, \mathrm{lockResidual})$, alongside ungraded runtime trees \texttt{UngradedTree} produced by \texttt{eraseGrades}. Bottom-up \texttt{treeCapSummary} joins child branches and composes parent grades via \texttt{CapGrade.mul}, while top-down \texttt{checkLockTree} checks strict ascending \texttt{LockGrade.seq?} along every root-to-leaf path including residual leaf locks; \texttt{certifyEffectTree} conjoins both checks.
+
+\begin{theorem}[{Every-Trace Soundness, Grade-Erasure Commutation \& Compositional Security Gate (\texttt{TC4}--\texttt{TC5}); Modules~4--5}]
+Suppose a guarded boundary call $\mathrm{realGuardedStep}\;\mathrm{spec}\;\mathrm{hostFn}\;\mathrm{st}\;p = \mathrm{accepted}\;\mathrm{st}'\;v$ passes alongside a certified effect tree $\mathrm{certifyEffectTree}\;\mathrm{capBudget}\;t = \mathrm{true}$.
+\begin{enumerate}
+  \item \emph{Every-Trace Residual-Inclusive Soundness (\texttt{graded\_\allowbreak trace\_\allowbreak bounded\_\allowbreak aux}, \texttt{graded\_\allowbreak tree\_\allowbreak trace\_\allowbreak sound}):} Every finite root-to-leaf graded trace $\mathrm{runGradedTrace}\;t\;\mathrm{path} = \mathrm{some}(\mathrm{ops}, \mathrm{totalCap}, \mathrm{finalLock})$ satisfies $\mathrm{totalCap} \le \mathrm{capBudget}$ (accounting for every internal step \emph{and} the terminal residual leaf) and $\mathrm{finalLock}.\mathrm{wf}$.
+  \item \emph{Grade-Erasure Commutation (\texttt{grade\_\allowbreak erasure\_\allowbreak step\_\allowbreak commutes}, \texttt{grade\_\allowbreak erasure\_\allowbreak trace\_\allowbreak commutes\_\allowbreak aux}, \texttt{ungraded\_\allowbreak runtime\_\allowbreak sound\_\allowbreak via\_\allowbreak erasure}):} Executing the ungraded runtime tree $\mathrm{eraseGrades}\;t$ along any valid path produces the exact same operation trace $\mathrm{ops}$ as the graded tree and lifts to a matching certified graded execution bounded by $\mathrm{capBudget}$ with deadlock-free lock order.
+  \item \emph{Compositional Gate, Refutations \& Decidable Checker (\texttt{compositional\_\allowbreak security\_\allowbreak gate}, \texttt{evalCertificate\_\allowbreak sound}, \texttt{bug2\_\allowbreak effect\_\allowbreak tree\_\allowbreak rejected}, \texttt{bug5\_\allowbreak residual\_\allowbreak leaf\_\allowbreak escalation\_\allowbreak caught}):} Combining \texttt{TC1}--\texttt{TC4} yields simultaneous real--ideal type-confusion security and ungraded runtime effect soundness, constructively inhabited by \texttt{witness\_\allowbreak compositional\_\allowbreak gate\_\allowbreak inhabited} and certified by executable oracle \texttt{evalCertificate\_\allowbreak sound} while rejecting both composed \texttt{READ(3)}$\cdot$\texttt{EXEC(5)} escalation (\texttt{BUG2}) and hidden residual leaf \texttt{0x08} (\texttt{BUG5}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch (\texttt{TC4}--\texttt{TC5})]
+For \texttt{TC4a}, structural induction on $\mathrm{path}$ shows that at a leaf, $\mathrm{totalCap} = \mathrm{residual} = \mathrm{treeCapSummary}(\mathrm{leaf})$ and $\mathrm{seq\_wf}$ yields $\mathrm{finalLock}.\mathrm{wf}$; at an internal node choosing child $\mathrm{idx}$, \texttt{le\_treeCapSummaryList\_of\_listGet?} bounds the child's summary by the sibling join, and \texttt{CapGrade.mul\_mono} composes the parent grade monotonically. For \texttt{TC4b}, whenever \texttt{checkLockTreeAux} succeeds, every step's \texttt{LockGrade.seq?} is guaranteed to return \texttt{some}, so \texttt{runGradedTraceAux} and \texttt{runUngradedTrace} follow identical branch projections via \texttt{eraseGradesList\_listGet?}. Combining \texttt{real\_accepted\_implies\_boundary\_check}, \texttt{real\_ideal\_emulation}, and \texttt{ungraded\_runtime\_sound\_via\_erasure} directly establishes \texttt{compositional\_security\_gate} (\texttt{TC5}).
+\end{proof}
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Five-module constructive Pure-\texttt{Init} Lean~4.37.0 proof tower (\texttt{lean/VerifyAxioms.lean}) and Z3 SMT suite (\texttt{proofs/symbolic/verify\_typeconfguard\_z3.py}). All \texttt{78} audited theorems carry \texttt{0}~Mathlib, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{Lean.ofReduceBool}, \texttt{0}~\texttt{Classical.choice}, and \texttt{0}~\texttt{Quot.sound}; \texttt{10/10} negative controls fail kernel elaboration (\texttt{rc=1}).}
+\label{tab:tcg_lean}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+\jdheadrow
+\textbf{Lean 4.37.0 Module / Verification Suite} & \textbf{Theorems / Checks} & \textbf{Axiom Profile} & \textbf{Formalized Laws} & \textbf{Refuted Bugs / Controls} \\
+\midrule
+\texttt{IFCLatticeCore.lean} & 25 thms & \texttt{0} Choice / Quot / \texttt{sorryAx} & \texttt{TC1} (\texttt{Conf} $\times$ \texttt{Taint} lattice, \texttt{flowLeBool} IFF) & \texttt{BUG4} (untrusted $\not\to$ trusted), secret leak \\
+\texttt{RealIdealEmulation.lean} & 10 thms & \texttt{0} Choice / Quot / \texttt{sorryAx} & \texttt{TC2} (single/multi-step emulation, zero-mut.\ trap) & \texttt{BUG1a} (spoofed tag), \texttt{BUG1b} (reentrancy) \\
+\texttt{TypedPOMAlgebra.lean} & 24 thms & \texttt{0} Choice / Quot / \texttt{sorryAx} & \texttt{TC3a} (64-bit \texttt{CapGrade}), \texttt{TC3b} (\texttt{LockGrade} POM) & \texttt{BUG3} (\texttt{[5,5]}$\to$\texttt{[2,2]}), 3-lock cycle \\
+\texttt{GradedEffectTrees.lean} & 12 thms & \texttt{0} Choice / Quot / \texttt{sorryAx} & \texttt{TC4a} (trace/residual bound), \texttt{TC4b} (erasure), \texttt{TC5} & \texttt{BUG2} (\texttt{READ}$\cdot$\texttt{EXEC}), \texttt{BUG5} (residual \texttt{0x08}) \\
+\texttt{InhabitationAndRefinement.lean} & 7 thms & \textbf{Zero-choice oracle} & \texttt{evalCertificate\_sound} + 6 non-vacuity witnesses & 3-step witness branches 0 \& 1 + \texttt{TC5} \\
+\midrule
+\texttt{lean/neg/neg\_01..neg\_10.lean} & 10 neg.\ controls & Kernel \texttt{rc=1} (10/10) & Rejects spoof, reentrancy, taint, cap, lock, residual bypass & 0 false accepts \\
+\texttt{proofs/symbolic/verify\_typeconfguard\_z3.py} & 11 Z3 SMT checks & 11/11 PASS (SAT+UNSAT) & 5/5 laws (\texttt{TC1}--\texttt{TC5}) anti-vacuity + UNSAT negation & 6/6 concrete witnesses (\texttt{BUG1a}--\texttt{BUG5}) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ============================================================================
+\section{AVX-512F Enforcement Core and 4-Way Semantic Parity}
+\label{sec:systems}
+% ============================================================================
+
+To enforce \texttt{TC1}--\texttt{TC5} at line rate without leaving the trusted specification, TypeConfGuard ships a zero-dependency \texttt{585}-LOC C++20/\texttt{AVX-512F} native library (\texttt{csrc/typeconfguard\_core.cpp} + \texttt{123}-LOC ABI header, compiled with MSVC VS~2022 \texttt{/O2 /arch:AVX512 /fp:precise /std:c++20 /EHsc /LD /W3}). Three 8-lane \texttt{ZMM} kernels process 64-bit batched checks in lockstep with predicated tail masking (\texttt{\_mm512\_\allowbreak maskz\_\allowbreak loadu\_\allowbreak epi64}):
+\begin{enumerate}
+  \item \texttt{tcg\_\allowbreak check\_\allowbreak boundary\_\allowbreak batch\_\allowbreak avx512} packs all seven boolean boundary flags (\texttt{sink\_\allowbreak conf}, \texttt{sink\_\allowbreak taint}, \texttt{forbid\_\allowbreak reentrant}, \texttt{locked}, \texttt{payload\_\allowbreak conf}, \texttt{payload\_\allowbreak taint}, \texttt{is\_\allowbreak reentrant}) into one 64-bit word per lane and evaluates exact tag matching (\texttt{\_mm512\_\allowbreak cmpeq\_\allowbreak epi64\_\allowbreak mask}), confidentiality and taint order (\texttt{\_mm512\_\allowbreak andnot\_\allowbreak si512}), and reentrancy blocking into a single 8-bit opmask.
+  \item \texttt{tcg\_\allowbreak verify\_\allowbreak cap\_\allowbreak pom\_\allowbreak batch\_\allowbreak avx512} and \texttt{tcg\_\allowbreak verify\_\allowbreak cap\_\allowbreak mul\_\allowbreak batch\_\allowbreak avx512} check $(m \land \neg b_m = 0) \wedge (c \le b_c)$ and composed $(m_1 \lor m_2, c_1 + c_2)$ bounds across 8 lanes via \texttt{\_mm512\_\allowbreak or\_\allowbreak si512}, \texttt{\_mm512\_\allowbreak add\_\allowbreak epi64}, unsigned overflow guard \texttt{\_mm512\_\allowbreak cmpge\_\allowbreak epu64\_\allowbreak mask}, \texttt{\_mm512\_\allowbreak andnot\_\allowbreak si512}, and \texttt{\_mm512\_\allowbreak cmple\_\allowbreak epu64\_\allowbreak mask}.
+  \item \texttt{tcg\_\allowbreak verify\_\allowbreak effect\_\allowbreak tree} performs iterative post-order DFS with explicit cycle rejection (returning \texttt{-8} on back-edges) and overflow tracking for bottom-up \texttt{treeCapSummary}, followed by iterative pre-order DFS for top-down strict ascending \texttt{LockGrade.seq?}, paired with deterministic FIPS~180-4 SHA-256 sealing (\texttt{tcg\_\allowbreak sha256\_\allowbreak canonical}).
+\end{enumerate}
+
+Four-way semantic-fidelity parity eliminates translation drift across \textbf{28/28} Lean-emitted golden vectors (\texttt{artifacts/\allowbreak golden\_\allowbreak vectors.json}, \texttt{GV-01}--\texttt{GV-28}, canonical SHA-256 \texttt{9372697a...25775a97}): Pure-\texttt{Init} Lean~4.37.0 (\texttt{EmitGoldenVectors.lean}), the compiled C++20/\texttt{AVX-512F} DLL, Python/Z3, and an independent live small-step attacker VM + ungraded erasure oracle (\texttt{attacker\_\allowbreak vm.py}) agree bit-for-bit across all 28 vectors (\textbf{0 mismatches}, \texttt{28/28} VM emulation passes, Python and C++ SHA-256 digests identical). In addition, \texttt{src/typeconfguard/\allowbreak lean\_\allowbreak emitter.py} emits standalone Pure-\texttt{Init} Lean~4.37.0 certificates for synthesized wrappers; on the canonical smart-contract \texttt{withdraw} tool (certificate digest \texttt{4f22b1fc...dfe79a3c}), live Lean~4.37.0 kernel checking succeeds with empty \texttt{stderr} and zero forbidden axioms.
+
+% ============================================================================
+\section{Empirical Evaluation: Cohorts A, B, and C}
+\label{sec:eval}
+% ============================================================================
+
+All evaluation cohorts executed strictly on CPU (\texttt{CUDA\_\allowbreak VISIBLE\_\allowbreak DEVICES="-1"}, \texttt{0~B} GPU) on an AMD Ryzen~7 9800X3D (\texttt{AMD64 Family 26 Model 68 Stepping 0}, Windows~11, \texttt{avx512f\_active = true}) and are sealed in \texttt{artifacts/phase1\_report.json} (\texttt{elapsed\_seconds = 1.795~s}).
+
+\subsection{Cohort A: 4-Way Parity, Live Lean Cert Roundtrip \& 24/24 Structured Workloads}
+
+Beyond \texttt{28/28} 4-way golden-vector parity and the verified live Lean certificate roundtrip on \texttt{withdraw}, Cohort~A exercises \textbf{24/24} structured workloads spanning four verification groups (Table~\ref{tab:tcg_cohort_a}):
+\begin{itemize}
+  \item \textbf{MCP Boundary (\texttt{MCP-01}--\texttt{MCP-08}, 8/8 PASS):} Admits well-typed read calls while blocking \texttt{BUG1a} spoofed tags, \texttt{BUG4} untrusted taint, secret exfiltration, undeclared \texttt{additionalProperties} smuggling, Python \texttt{bool}-as-\texttt{int} coercion (\texttt{True} for \texttt{top\_k}), numeric-string coercion (\texttt{"5"}), and uncertified \texttt{anyOf} float branches.
+  \item \textbf{Smart-Contract ABI (\texttt{SC-01}--\texttt{SC-06}, 6/6 PASS):} Certifies ABI-synthesized \texttt{Vault.withdraw} non-reentrant calls, traps \texttt{BUG1b} reentrant callbacks when \texttt{locked=True}, verifies exact 5-step adversarial real--ideal emulation (\texttt{exact=True}, \texttt{accepted=2}), blocks negative \texttt{uint256} underflow (\texttt{-1 < 0}), permits read-only view callbacks with \texttt{forbid\_reentrant=False}, and blocks untrusted \texttt{delegatecall} payloads at \texttt{Governance.executeProposal}.
+  \item \textbf{Graded Effect Trees (\texttt{EFF-01}--\texttt{EFF-06}, 6/6 PASS):} Certifies 3-step branching trees with residual leaves (\texttt{0x7/10}) and commuting erasure, catches \texttt{BUG2} composed \texttt{READ(3)}$\cdot$\texttt{EXEC(5)} (\texttt{0x5/8}) and \texttt{BUG5} hidden residual leaf \texttt{0x08} (\texttt{0x9/3}) plus residual cost overflow (\texttt{2+5=7 > 6}), verifies full 64-bit bit-63 masks (\texttt{0x8000000000000007}), and statically rejects untaken sibling branches carrying \texttt{0xFF}.
+  \item \textbf{Lock Ordering (\texttt{LOCK-01}--\texttt{LOCK-04}, 4/4 PASS):} Certifies 4-stage strictly ascending lock chains \texttt{[1,2]$\to$[3,4]$\to$[5,6]$\to$[7,8]} while rejecting \texttt{BUG3} AB--BA inversion (\texttt{[5,5]$\to$[2,2]}), 3-lock residual cycles (\texttt{[1,2]$\to$[3,4]$\to$[0,0]}), self-reacquisition (\texttt{[2,2]$\to$[2,2]}), and malformed spans (\texttt{[4,2]}).
+\end{itemize}
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Cohort~A verification receipts (\texttt{artifacts/phase1\_report.json}): \texttt{28/28} 4-way golden parity, live Lean~4.37.0 certificate roundtrip (\texttt{withdraw}), and \texttt{24/24} structured workloads across MCP boundaries, smart-contract ABIs, graded effect trees, and lock ordering.}
+\label{tab:tcg_cohort_a}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcll@{}}
+\toprule
+\jdheadrow
+\textbf{Cohort A Gate / Workload Group} & \textbf{Scope / Pass} & \textbf{Formal Laws Exercised} & \textbf{Verified Quantitative Outcomes} \\
+\midrule
+\jdbestrow
+4-Way Golden Parity (\texttt{GV-01..28}) & 28 / 28 PASS & \texttt{TC1}--\texttt{TC5} & \texttt{100\%} Lean $\leftrightarrow$ AVX-512F DLL $\leftrightarrow$ Python/Z3 $\leftrightarrow$ VM (\texttt{0} diffs; SHA-256 \texttt{9372697a...25775a97}) \\
+Live Lean Cert Roundtrip & 1 / 1 PASS & \texttt{TC2}, \texttt{TC5} & Emitted Lean~4.37.0 cert for \texttt{withdraw} (\texttt{4f22b1fc...dfe79a3c}) kernel-verified, empty \texttt{stderr} \\
+MCP Boundaries (\texttt{MCP-01..08}) & 8 / 8 PASS & \texttt{TC1}--\texttt{TC2} (\texttt{BUG1a}, \texttt{BUG4}) & Blocks spoofed tags, taint/secret leaks, \texttt{addlProps} smuggling, \texttt{bool}/\texttt{str} coercion, bad \texttt{anyOf} \\
+Smart Contracts (\texttt{SC-01..06}) & 6 / 6 PASS & \texttt{TC1}--\texttt{TC2} (\texttt{BUG1b}, \texttt{BUG4}) & Traps locked reentrancy; 5-step trace \texttt{exact=True}; blocks \texttt{uint256} underflow \& untrusted \texttt{delegatecall} \\
+Graded Effect Trees (\texttt{EFF-01..06}) & 6 / 6 PASS & \texttt{TC3a}, \texttt{TC4a}--\texttt{TC4b} (\texttt{BUG2}, \texttt{BUG5}) & Certifies \texttt{0x7/10}; catches \texttt{0x5/8}, residual \texttt{0x08}, cost \texttt{7>6}, bit-63 \texttt{0x8000...0007}, untaken \texttt{0xFF} \\
+Lock-Order POM (\texttt{LOCK-01..04}) & 4 / 4 PASS & \texttt{TC3b} (\texttt{BUG3}) & Certifies 4-stage chain \texttt{[1,2]..[7,8]}; rejects \texttt{[5,5]$\to$[2,2]}, 3-lock cycle, self-lock, malformed \texttt{[4,2]} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Cohort B: Live Read-Only 100-Schema MCP Audit \& AVX-512F Scaling}
+
+Cohort~B first conducts a strictly read-only audit (\texttt{readonly\_\allowbreak verified = true}, \texttt{writes\_\allowbreak detected = 0}) of \textbf{100 live MCP tool JSON schemas} deployed across \textbf{10 local servers} under \texttt{\textasciitilde/.gemini/\allowbreak antigravity/mcp} (\texttt{chrome-\allowbreak devtools-mcp}: 37, \texttt{chrome\_\allowbreak devtools}: 32, \texttt{engram\_\allowbreak engram}: 6, \texttt{hippo\_\allowbreak hippo-mcp}: 6, \texttt{scientific-\allowbreak literature\_\allowbreak dataset\_\allowbreak viewer}: 6, \texttt{cortex\_\allowbreak ws}: 5, \texttt{google-\allowbreak developer-\allowbreak knowledge}: 3, \texttt{gemini-api\_\allowbreak gemini-api-docs}: 2, \texttt{scientific-\allowbreak literature\_\allowbreak citations\_\allowbreak viewer\_\allowbreak mcp}: 2, \texttt{connectome-\allowbreak console\_\allowbreak console}: 1). Every single live schema lacked formal IFC and effect annotations, surfacing \textbf{274 static findings} across \textbf{7} finding codes (\texttt{66} high, \texttt{172} medium, and \texttt{36} low severity; Table~\ref{tab:tcg_mcp_audit}), including \texttt{72} float/integer ambiguities, \texttt{32} privileged execution/write surfaces, \texttt{28} unbounded collections, \texttt{19} open \texttt{additionalProperties} definitions across \texttt{14} schemas, \texttt{15} polymorphic coercion unions, and \texttt{8} missing required-field constraints. TypeConfGuard automatically synthesized and SHA-256-certified \textbf{100/100} fail-closed boundary wrappers (\texttt{certs\_\allowbreak verified = 100}), closing every open schema with strict typing and least-privilege inferred capability masks (top risk: \texttt{update\_\allowbreak run} score \texttt{99}, \texttt{rc\_\allowbreak open\_\allowbreak console} \texttt{69}, \texttt{hippo\_\allowbreak search} \texttt{63}, \texttt{hippo\_\allowbreak indexes} \texttt{56}, \texttt{run\_\allowbreak checks} \texttt{52}).
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Cohort~B strictly read-only live audit of \texttt{100} MCP tool JSON schemas across \texttt{10} local servers (\texttt{0} writes, \texttt{274} total findings $\to$ \texttt{100/100} synthesized and verified fail-closed boundary wrappers; \texttt{artifacts/phase1\_report.json}).}
+\label{tab:tcg_mcp_audit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+\jdheadrow
+\textbf{Static Finding Code / Highest-Risk Live Tools} & \textbf{Count / Risk} & \textbf{Share / Cap} & \textbf{Security Exposure Addressed} & \textbf{Certified Wrapper Remediation} \\
+\midrule
+\texttt{MISSING\_EFFECT\_AND\_IFC\_GRADES} & 100 findings & 100\% schemas & No formal \texttt{Conf}$\times$\texttt{Taint} or POM budget & Synthesizes \texttt{SecLabel} + \texttt{CapGrade} cert \\
+\texttt{NUMERIC\_FLOAT\_INT\_AMBIGUITY} & 72 findings & 26.3\% findings & JSON \texttt{number} allows float/int confusion & Enforces strict integer/range validation \\
+\texttt{PRIVILEGED\_EXEC\_OR\_WRITE\_SURFACE} & 32 findings & 11.7\% findings & Exec/write tools exposed without caps & Binds least-privilege \texttt{Mask64} + non-reentrancy \\
+\texttt{UNBOUNDED\_COLLECTION} & 28 findings & 10.2\% findings & Unbounded arrays/objects risk resource DoS & Caps collection cardinality fail-closed \\
+\texttt{OPEN\_ADDITIONAL\_PROPERTIES} & 19 (14 tools) & 6.9\% findings & Undeclared key smuggling (\texttt{ATK-10}) & Seals \texttt{additionalProperties: false} \\
+\texttt{POLYMORPHIC\_COERCION\_SURFACE} & 15 findings & 5.5\% findings & Untyped \texttt{anyOf}/\texttt{oneOf} coercion & Tags union branches strictly fail-closed \\
+\texttt{MISSING\_REQUIRED\_FIELDS} & 8 findings & 2.9\% findings & Optional critical parameters allow bypass & Locks required fields before dispatch \\
+\midrule
+Top-5 Live Risk Tools (\texttt{update\_run}, \texttt{rc\_open\_console}, & Risk 99, 69, & Masks \texttt{0x3}, \texttt{0xb}, & 3--6 concurrent finding codes per tool & \textbf{100/100} wrappers synthesized \& SHA-256 \\
+\quad\texttt{hippo\_search}, \texttt{hippo\_indexes}, \texttt{run\_checks}) & 63, 56, 52 & \texttt{0x89}, \texttt{0xb}, \texttt{0x5} & (66 high / 172 med / 36 low total) & verified (\texttt{ddc1ae83}..\texttt{fc4e2311}, 0 writes) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+Cohort~B also benchmarks the 8-lane C++20/\texttt{AVX-512F} kernels against Pure-Python over batch sizes $N \in \{1{,}024,$ $8{,}192,$ $65{,}536\}$ of randomized checks (Table~\ref{tab:tcg_avx512}). At $N = 65{,}536$, \texttt{CapGrade} POM batch verification completes in \textbf{0.0661~ms} vs.\ \texttt{8.4702~ms} in Python (\textbf{991.47~Mchecks/s}, \textbf{128.14$\times$} speedup, \texttt{32,798} passed), while \texttt{BoundaryCheck} completes in \textbf{0.0819~ms} vs.\ \texttt{4.2136~ms} (\textbf{800.20~Mchecks/s}, \textbf{51.45$\times$} speedup, \texttt{29,177} admitted), with strictly \textbf{0 parity mismatches} across all sweeps.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.07}
+\caption{Cohort~B 8-lane C++20/\texttt{AVX-512F} batch throughput vs.\ Pure-Python on AMD Ryzen~7 9800X3D (strictly \texttt{0~B} GPU, \texttt{0} parity mismatches across all sweeps; \texttt{artifacts/phase1\_report.json}).}
+\label{tab:tcg_avx512}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrc@{}}
+\toprule
+\jdheadrow
+\textbf{Kernel Regime} & \textbf{Batch $N$} & \textbf{Repeats} & \textbf{AVX-512F (ms)} & \textbf{Python (ms)} & \textbf{Speedup} & \textbf{Throughput (Mchecks/s)} & \textbf{Parity Diffs} \\
+\midrule
+\texttt{BoundaryCheck} (\texttt{TC1}--\texttt{TC2}) & 1,024 & 15 & 0.0022 & 0.0709 & 32.23$\times$ & 465.45 & 0 \\
+\texttt{BoundaryCheck} (\texttt{TC1}--\texttt{TC2}) & 8,192 & 15 & 0.0136 & 0.5308 & 39.03$\times$ & 602.35 & 0 \\
+\jdbestrow
+\texttt{BoundaryCheck} (\texttt{TC1}--\texttt{TC2}) & \textbf{65,536} & 9 & \textbf{0.0819} & 4.2136 & \textbf{51.45$\times$} & \textbf{800.20} & \textbf{0} \\
+\midrule
+64-bit \texttt{CapGrade} POM (\texttt{TC3a}) & 1,024 & 15 & 0.0026 & 0.1240 & 47.69$\times$ & 393.84 & 0 \\
+64-bit \texttt{CapGrade} POM (\texttt{TC3a}) & 8,192 & 15 & 0.0094 & 0.9736 & 103.57$\times$ & 871.49 & 0 \\
+\jdbestrow
+64-bit \texttt{CapGrade} POM (\texttt{TC3a}) & \textbf{65,536} & 9 & \textbf{0.0661} & 8.4702 & \textbf{128.14$\times$} & \textbf{991.47} & \textbf{0} \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\subsection{Cohort C: 12/12 Adversarial Red-Team Suite \& Fail-Closed MCP Proxy}
+
+TypeConfGuard exposes both a drop-in Python shim (\texttt{guard\_call()}, \texttt{synthesize\_boundary\_guard()}, \texttt{audit\_mcp\_schema()}, \texttt{verify\_cert()}) and a stateful zero-dependency JSON-RPC~2.0 stdio firewall (\texttt{MCPFirewallProxy}) that intercepts \texttt{tools/call} envelopes, checks cumulative session \texttt{CapGrade} and \texttt{LockGrade} invariants before invoking handlers, and rejects every violation with deterministic error code \texttt{-32001} and \texttt{state\_mutated = False}. Cohort~C fires \texttt{12} adversarial exploits (\texttt{ATK-01}--\texttt{ATK-12}) covering all six formal bug classes, JSON type coercion, parameter smuggling, grade-erasure trace forgery, and 1-bit SHA-256 tampering on both \texttt{TypeConfCert} and \texttt{golden\_vectors.json} (Table~\ref{tab:tcg_redteam}). Every attack (\textbf{12/12}) is blocked fail-closed across \emph{both} \texttt{guard\_call()} and \texttt{MCPFirewallProxy} (\texttt{-32001}) with \textbf{0 host or session state mutations}.
+
+\begin{table*}[!tb]
+\centering
+\renewcommand{\arraystretch}{1.06}
+\caption{Cohort~C adversarial red-team matrix (\texttt{12/12} exploits blocked fail-closed with strictly \texttt{0} state mutations across both Python \texttt{guard\_call()} shim and JSON-RPC~2.0 \texttt{MCPFirewallProxy} returning \texttt{-32001}; \texttt{artifacts/phase1\_report.json}).}
+\label{tab:tcg_redteam}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcllccc@{}}
+\toprule
+\jdheadrow
+\textbf{Attack ID} & \textbf{Law / Bug} & \textbf{Adversarial Exploit / Forgery Attempt} & \textbf{Verified Fail-Closed Refusal Diagnostic} & \textbf{Shim} & \textbf{Proxy} & \textbf{0 Mut.} \\
+\midrule
+\texttt{ATK-01} & \texttt{BUG1a} & Confused-deputy spoofed type tag (\texttt{999} vs.\ \texttt{701}) & Type tag mismatch: expected \texttt{701}, got \texttt{999} & Blocked & \texttt{-32001} & Yes \\
+\texttt{ATK-02} & \texttt{BUG1b} & Reentrant callback invading locked critical section & Reentrancy blocked while \texttt{locked=True} & Blocked & \texttt{-32001} & Yes \\
+\texttt{ATK-03} & \texttt{BUG2} & Multi-step chain escalating capability bitmask & Mask \texttt{0x5} exceeds budget \texttt{0x13} & Blocked & \texttt{-32001} & Yes \\
+\texttt{ATK-04} & \texttt{TC3a} & Multi-step chain exhausting cumulative cost budget & Cost \texttt{11} exceeds budget \texttt{6} & Blocked & \texttt{-32001} & Yes \\
+\texttt{ATK-05} & \texttt{BUG3} & AB--BA lock-order inversion \texttt{[5,5] $\to$ [2,2]} & Lock-order inversion / malformed interval & Blocked & \texttt{-32001} & Yes \\
+\texttt{ATK-06} & \texttt{BUG4} & Untrusted MCP payload flowing into trusted sink & IFC taint escalation blocked (\texttt{untrusted}$\not\to$\texttt{trusted}) & Blocked & \texttt{-32001} & Yes \\
+\texttt{ATK-07} & \texttt{TC1} & High-confidentiality secret exfiltrated to low sink & IFC confidentiality leak blocked (\texttt{high}$\not\to$\texttt{low}) & Blocked & \texttt{-32001} & Yes \\
+\texttt{ATK-08} & \texttt{BUG5} & Residual leaf hiding post-callback \texttt{EXEC|ADMIN} & Residual leaf \texttt{0x25/3} breaches budget \texttt{0x13/6} & Blocked & \texttt{-32001} & Yes \\
+\texttt{ATK-09} & \texttt{TC2} & JSON type coercion (\texttt{bool True} as \texttt{int} \texttt{amount}) & Field \texttt{amount} expected strict integer, got \texttt{bool} & Blocked & \texttt{-32001} & Yes \\
+\texttt{ATK-10} & \texttt{TC2} & Unbounded \texttt{additionalProperties} smuggling & Undeclared field \texttt{override\_admin} rejected & Blocked & \texttt{-32001} & Yes \\
+\texttt{ATK-11} & \texttt{TC4b} & Grade-erasure divergence (forged ops \texttt{[701, 999]}) & Expected erased ops \texttt{[701]}, observed \texttt{[701, 999]} & Blocked & \texttt{-32001} & Yes \\
+\texttt{ATK-12} & \texttt{SCI} & 1-bit tampered \texttt{TypeConfCert} \& \texttt{golden\_vectors.json} & Certificate \& golden SHA-256 digest mismatch & Blocked & \texttt{-32001} & Yes \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+% ============================================================================
+\section{Honest Scope Boundaries and Limitations}
+\label{sec:boundaries}
+% ============================================================================
+
+\begin{jdcallout}{Honest Scientific \& Systems Scope Boundaries (\texttt{v1.0.0})}
+\begin{enumerate}
+  \item \textbf{Finite Inductive Effect Trees with Explicit Residuals:} TypeConfGuard's Lean~4.37.0 proof tower models finite branching \texttt{EffTree} terms whose leaves carry conservative residual continuation grades (\texttt{CapGrade} and \texttt{LockGrade}). Unbounded coinductive streams, dynamic higher-order callbacks without static residual summaries, and non-terminating divergence effects are outside \texttt{v1.0.0}.
+  \item \textbf{Two-Point IFC Lattice \& Static Lock-Order Intervals:} The verified IFC core uses a constructive $2 \times 2$ lattice ($\mathrm{Conf} \times \mathrm{Taint}$) and non-overlapping strictly ascending integer lock spans $[\mathrm{lo}, \mathrm{hi}]$. Richer decentralized label models (principal hierarchies, dynamic declassification/endorsement), fine-grained lock downgrading, and timing/cache side channels are outside \texttt{v1.0.0}.
+  \item \textbf{Boundary Envelope vs.\ Semantic Prompt-Injection Defense:} Synthesized MCP wrappers enforce structural JSON-Schema compliance, strict non-coercion, \texttt{additionalProperties: false}, IFC flow order, capability/cost budgets, and lock ordering at the tool-call boundary. They do not inspect natural-language semantics inside well-typed string fields for adversarial prompt injection, nor do they replace OS-level process sandboxing for downstream executables.
+  \item \textbf{Hardware Portability:} The 8-lane \texttt{AVX-512F} kernels target x86-64 CPUs with \texttt{AVX-512F} (e.g., AMD Zen~4/5, Intel Xeon/Skylake-X+); hosts without \texttt{AVX-512F} automatically execute the bit-identical scalar C++20/Python paths verified against the same \texttt{28/28} golden vectors.
+\end{enumerate}
+\end{jdcallout}
+
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Hardware \& Policy}{CPU-only (\texttt{CUDA\_VISIBLE\_DEVICES="-1"}, \texttt{0~B} GPU); AMD Ryzen~7 9800X3D, MSVC VS~2022 C++20/\texttt{AVX-512F} (\texttt{585}-LOC core + \texttt{123}-LOC header).}
+  \jdreportrow{Formal Proofs}{78 Pure-\texttt{Init} Lean~4.37.0 theorems (\texttt{0}~Mathlib, \texttt{0}~\texttt{sorryAx}, \texttt{0}~\texttt{Lean.ofReduceBool}, \texttt{0}~\texttt{Classical.choice}, \texttt{0}~\texttt{Quot.sound}), 10/10 failing neg.\ controls (\texttt{rc=1}), 11/11 Z3 SMT checks (5 laws + 6 bugs).}
+  \jdreportrow{Native Core \& Parity}{991.47~Mchecks/s (128.14$\times$) 64-bit \texttt{CapGrade} POM \& 800.20~Mchecks/s (51.45$\times$) \texttt{BoundaryCheck} at $N=65{,}536$ (\texttt{0} diffs); 28/28 4-way parity (SHA-256 \texttt{9372697a...25775a97}); live Lean cert roundtrip (\texttt{withdraw}).}
+  \jdreportrow{Empirical Scope}{24/24 structured workloads; 100/100 live read-only MCP schemas across 10 servers (0 writes, 274 findings $\to$ 100 certified wrappers); 12/12 red-team blocked across shim + \texttt{MCPFirewallProxy} (\texttt{-32001}, 0 mutations); 16 \texttt{pytest} tests.}
+\end{jdreportingcard}
+
+\natavail{Reproducibility and CLI verification}{All Lean~4.37.0 modules, zero-choice axiom audits, golden-vector emissions, Z3 SMT checks, C++20/\texttt{AVX-512F} native kernels, and three benchmark cohorts reproduce strictly on CPU via \texttt{lake -d lean build}, \texttt{lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean}, \texttt{lake -d lean env lean -D warningAsError=true -D warn.sorry=true --run lean/EmitGoldenVectors.lean}, \texttt{uv run --no-sync typeconfguard verify --strict}, \texttt{uv run --no-sync python proofs/symbolic/verify\_typeconfguard\_z3.py}, \texttt{uv run --no-sync python bench/run\_all\_cohorts.py}, and \texttt{uv run --no-sync pytest -v} (\texttt{16} tests covering sequential Lean~4.37.0 proofs, Z3 laws, AVX-512F fuzzing, live VM/proxy checks, and red-team suites).}
+
+\natavail{Code, proof, and data availability}{All source code, five Pure-\texttt{Init} Lean~4.37.0 proof modules, 10 failing negative controls, Z3 verification scripts, C++20/\texttt{AVX-512F} sources, and sealed \texttt{golden\_vectors.json} + \texttt{phase1\_report.json} receipts are archived at \url{https://github.com/inSeas0n/typeconfguard-frontier} (Zenodo Version DOI \href{https://doi.org/10.5281/zenodo.25315660}{10.5281/zenodo.25315660}; Concept DOI \href{https://doi.org/10.5281/zenodo.25315659}{10.5281/zenodo.25315659}~\cite{endres2026typeconfguard}). Code is licensed under MIT, formal proofs and golden vectors under CC0-1.0, and this manuscript under CC-BY-4.0.}
+
+\newpage
+\natavail{Author, AI assistance, and affiliation disclaimer}{Authored by Jordan~D.\ Endres (Independent Researcher, ORCID \href{https://orcid.org/0009-0007-1081-324X}{0009-0007-1081-324X}, \url{https://jordanendres.com}). Built with AI engineering assistance from Gemini~4 Neon~xHigh; all 78 Lean~4.37.0 theorems, 10 failing negative controls, 11 Z3 SMT checks, C++20/\texttt{AVX-512F} boundary/POM kernels, and 4-way differential parity benchmarks were independently machine-verified by the author on CPU. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; all trademarks belong to their respective owners.}
+\end{naturemethods}
+
+{\footnotesize
+\begin{thebibliography}{99}
+\bibitem{ren2026typeconf}
+S.~Ren, H.~Chen, S.~Kanniwadi, and A.~C. Myers, ``Type-confusion security,'' \emph{arXiv preprint arXiv:2611.20298}, Nov.\ 2026.
+
+\bibitem{casey2026effecttrees}
+Z.~Casey, S.~Katsumata, and M.~Gaboardi, ``Grade soundness from flexibly graded effect trees,'' \emph{arXiv preprint arXiv:2612.04709}, Dec.\ 2026.
+
+\bibitem{hansen2026translation}
+A.~Bastounis, F.~Circelli, and A.~C. Hansen, ``Navier--Stokes lost in translation: Why Lean verification of AI autoformalisation does not guarantee correct natural language proofs,'' \emph{arXiv preprint arXiv:2610.08144}, 2026.
+
+\bibitem{hardy1988confused}
+N.~Hardy, ``The confused deputy (or why capabilities might have been invented),'' \emph{ACM SIGOPS Operating Systems Review}, vol.~22, no.~4, pp.~36--38, 1988.
+
+\bibitem{myers1999jflow}
+A.~C. Myers, ``JFlow: Practical mostly-static information flow control,'' in \emph{Proc.\ POPL}, ACM, 1999, pp.~228--241.
+
+\bibitem{katsumata2014parametric}
+S.~Katsumata, ``Parametric effect monads and semantics of effect systems,'' in \emph{Proc.\ POPL}, ACM, 2014, pp.~633--645.
+
+\bibitem{orchard2019granule}
+D.~Orchard, V.~Liepelt, and H.~Eades~III, ``Quantitative program reasoning with graded modal types,'' \emph{Proc.\ ACM Program.\ Lang.}, vol.~3, no.~ICFP, pp.~110:1--110:30, 2019.
+
+\bibitem{atzei2017smartcontracts}
+N.~Atzei, M.~Bartoletti, and T.~Cimoli, ``A survey of attacks on Ethereum smart contracts (SoK),'' in \emph{Proc.\ POST}, LNCS vol.~10204, Springer, 2017, pp.~164--186.
+
+\bibitem{demoura2021lean4}
+L.~de~Moura and S.~Ullrich, ``The Lean~4 theorem prover and programming language,'' in \emph{CADE-28}, LNCS vol.~12699, Springer, 2021, pp.~625--635.
+
+\bibitem{demoura2008z3}
+L.~de~Moura and N.~Bj{\o}rner, ``Z3: An efficient SMT solver,'' in \emph{TACAS}, LNCS vol.~4963, Springer, 2008, pp.~337--340.
+
+\bibitem{endres2026typeconfguard}
+J.~D. Endres, ``TypeConfGuard (\texttt{v1.0.0}): Proof-Carrying MCP \& Smart-Contract Type-Confusion Security, Real--Ideal Emulation \& Flexibly Graded Effect Tree Certifier,'' Zenodo, Dec.\ 2026, doi:10.5281/zenodo.25315660.
+\end{thebibliography}
+}
+
+\balance
+\end{document}
